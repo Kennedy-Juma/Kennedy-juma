@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { useT, PATHS } from '../i18n/utils.js';
+const en = useT('en');
+const fr = useT('fr');
+---
+<Base lang="en" title={`${en('nfTitle')} · ${fr('nfTitle')}`} description={en('nfText')} path={PATHS.en + '404'} noindex interactive={false}>
+  <main id="main" class="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-24">
+    <p class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">404</p>
+    <h1 class="mt-4 font-serif text-5xl leading-tight sm:text-6xl">{en('nfTitle')}<br /><span class="italic text-terra">{fr('nfTitle')}</span></h1>
+    <div class="mt-10 grid gap-4 border-t border-ink/15 pt-6 sm:grid-cols-2">
+      <a href={PATHS.en} class="btn btn-line">{en('navHome')} <span aria-hidden="true">→</span></a>
+      <a href={PATHS.fr} lang="fr" class="btn btn-line">{fr('navHome')} <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+</Base>

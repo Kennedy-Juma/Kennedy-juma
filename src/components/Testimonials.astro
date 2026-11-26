@@ -1,0 +1,62 @@
+---
+import { useT } from '../i18n/utils.js';
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<!-- ============ TESTIMONIALS ============ -->
+    <section id="testimonials" class="py-20 lg:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="fade-swap flex flex-col justify-between gap-8 md:flex-row md:items-end" data-swap>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">03 — <span data-i18n="testEyebrow">{t('testEyebrow')}</span></p>
+            <h2 class="mt-4 font-serif text-[2.6rem] leading-[1.05] tracking-[-.01em] sm:text-6xl" data-i18n="testTitle">{t('testTitle')}</h2>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label={t('ariaFilter')}>
+            <button type="button" class="t-filter border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[.12em] transition" data-filter="all" aria-pressed="true" data-i18n="fAll">{t('fAll')}</button>
+            <button type="button" class="t-filter border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[.12em] transition" data-filter="translation" aria-pressed="false" data-i18n="fTr">{t('fTr')}</button>
+            <button type="button" class="t-filter border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[.12em] transition" data-filter="tour" aria-pressed="false" data-i18n="fTo">{t('fTo')}</button>
+          </div>
+        </div>
+
+        <div id="t-grid" class="mt-12 grid border-t border-ink md:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+          <figure class="t-card flex flex-col border-b border-ink/15 py-8 md:pr-10" data-type="translation">
+            <div class="flex items-center justify-between"><span class="font-mono text-[11px] uppercase tracking-[.14em] text-slate" data-i18n="tagTr">{t('tagTr')}</span><span class="font-mono text-[11px] text-ink-soft">01</span></div>
+            <blockquote class="t-quote mt-5 flex-1 font-serif text-[1.3rem] leading-snug" data-orig="en" data-i18n="tq1">{t('tq1')}</blockquote>
+            {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft">{t('trFromEn')}</p>}
+            <figcaption class="mt-6 text-sm"><span class="font-semibold">Claire Vasseur</span><span class="mt-0.5 block text-ink-soft"><span data-i18n="tq1Role">{t('tq1Role')}</span></span></figcaption>
+          </figure>
+          <figure class="t-card flex flex-col border-b border-ink/15 py-8 md:pr-10" data-type="tour">
+            <div class="flex items-center justify-between"><span class="font-mono text-[11px] uppercase tracking-[.14em] text-terra" data-i18n="tagTo">{t('tagTo')}</span><span class="font-mono text-[11px] text-ink-soft">02</span></div>
+            <blockquote class="t-quote mt-5 flex-1 font-serif text-[1.3rem] leading-snug" data-orig="en" data-i18n="tq2">{t('tq2')}</blockquote>
+            {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft">{t('trFromEn')}</p>}
+            <figcaption class="mt-6 text-sm"><span class="font-semibold">{t('tq2Name')}</span><span class="mt-0.5 block text-ink-soft"><span data-i18n="tq2Role">{t('tq2Role')}</span></span></figcaption>
+          </figure>
+          <figure class="t-card flex flex-col border-b border-ink/15 py-8 md:pr-10" data-type="translation">
+            <div class="flex items-center justify-between"><span class="font-mono text-[11px] uppercase tracking-[.14em] text-slate" data-i18n="tagTr">{t('tagTr')}</span><span class="font-mono text-[11px] text-ink-soft">03</span></div>
+            <blockquote class="t-quote mt-5 flex-1 font-serif text-[1.3rem] leading-snug" data-orig="en" data-i18n="tq3">{t('tq3')}</blockquote>
+            {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft">{t('trFromEn')}</p>}
+            <figcaption class="mt-6 text-sm"><span class="font-semibold">Dr. Karim Benali</span><span class="mt-0.5 block text-ink-soft"><span data-i18n="tq3Role">{t('tq3Role')}</span></span></figcaption>
+          </figure>
+          <figure class="t-card flex flex-col border-b border-ink/15 py-8 md:pr-10" data-type="tour">
+            <div class="flex items-center justify-between"><span class="font-mono text-[11px] uppercase tracking-[.14em] text-terra" data-i18n="tagTo">{t('tagTo')}</span><span class="font-mono text-[11px] text-ink-soft">04</span></div>
+            <blockquote class="t-quote mt-5 flex-1 font-serif text-[1.3rem] leading-snug" data-orig="fr" data-i18n="tq4">{t('tq4')}</blockquote>
+            {lang === 'en' && <p class="lang-en-only mt-3 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft">{t('trFromFr')}</p>}
+            <figcaption class="mt-6 text-sm"><span class="font-semibold">Sophie &amp; Marc</span><span class="mt-0.5 block text-ink-soft"><span data-i18n="tq4City">{t('tq4City')}</span> · <span data-i18n="t1">{t('t1')}</span></span></figcaption>
+          </figure>
+          <figure class="t-card flex flex-col border-b border-ink/15 py-8 md:pr-10" data-type="translation">
+            <div class="flex items-center justify-between"><span class="font-mono text-[11px] uppercase tracking-[.14em] text-slate" data-i18n="tagTr">{t('tagTr')}</span><span class="font-mono text-[11px] text-ink-soft">05</span></div>
+            <blockquote class="t-quote mt-5 flex-1 font-serif text-[1.3rem] leading-snug" data-orig="en" data-i18n="tq5">{t('tq5')}</blockquote>
+            {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft">{t('trFromEn')}</p>}
+            <figcaption class="mt-6 text-sm"><span class="font-semibold">Hélène Roux</span><span class="mt-0.5 block text-ink-soft"><span data-i18n="tq5Role">{t('tq5Role')}</span></span></figcaption>
+          </figure>
+          <figure class="t-card flex flex-col border-b border-ink/15 py-8 md:pr-10" data-type="tour">
+            <div class="flex items-center justify-between"><span class="font-mono text-[11px] uppercase tracking-[.14em] text-terra" data-i18n="tagTo">{t('tagTo')}</span><span class="font-mono text-[11px] text-ink-soft">06</span></div>
+            <blockquote class="t-quote mt-5 flex-1 font-serif text-[1.3rem] leading-snug" data-orig="en" data-i18n="tq6">{t('tq6')}</blockquote>
+            {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft">{t('trFromEn')}</p>}
+            <figcaption class="mt-6 text-sm"><span class="font-semibold">Rachel T.</span><span class="mt-0.5 block text-ink-soft"><span data-i18n="tq6Role">{t('tq6Role')}</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    

@@ -1,0 +1,80 @@
+---
+import { getImage } from 'astro:assets';
+import portrait from '../assets/kennedy-juma.jpg';
+import { useT, PATHS, OG_LOCALE, withBase } from '../i18n/utils.js';
+import { SITE } from '../config.js';
+
+const { lang, title, description, path, noindex = false } = Astro.props;
+const t = useT(lang);
+const site = Astro.site;
+const abs = (p) => new URL(p, site).href;
+const canonical = abs(path);
+const ogImage = abs(withBase(`/og-${lang}.jpg`));
+const home = abs(PATHS.en);
+const photo = await getImage({ src: portrait, width: 800, format: 'jpg' });
+const other = lang === 'en' ? 'fr' : 'en';
+
+// Structured data for Google: who Kennedy is, what he offers, in which languages.
+// Prices come from src/config.js. No ratings or reviews are declared here on purpose:
+// add them only once they are real and verifiable.
+const offers = [
+  {
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: t('tabTranslation'), serviceType: 'French to English translation', description: t('trTitle') },
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification', priceCurrency: SITE.currency,
+      price: SITE.translation.rates.default[0], unitText: lang === 'fr' ? 'mot' : 'word',
+    },
+  },
+  ...['half-day', 'full-day', 'custom'].map((key, i) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: t(`t${i + 1}`), serviceType: 'French-speaking guided tour', description: t(`t${i + 1}D`) },
+    ...(SITE.tours[key]?.price != null ? { price: SITE.tours[key].price, priceCurrency: SITE.currency } : {}),
+  })),
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person', '@id': `${home}#person`, name: SITE.name, url: home, image: abs(photo.src),
+      jobTitle: t('portraitRole'), knowsLanguage: ['fr', 'en'], email: `mailto:${SITE.email}`, telephone: SITE.phone,
+    },
+    {
+      '@type': 'ProfessionalService', '@id': `${home}#business`, name: `${SITE.name} — ${t('brandTag')}`,
+      url: canonical, description, image: ogImage, email: SITE.email, telephone: SITE.phone,
+      founder: { '@id': `${home}#person` }, areaServed: 'Worldwide', availableLanguage: ['French', 'English'],
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: t('svcTitle'), itemListElement: offers },
+    },
+    { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: SITE.name, inLanguage: ['en', 'fr'], publisher: { '@id': `${home}#person` } },
+    {
+      '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: lang,
+      isPartOf: { '@id': `${home}#website` }, about: { '@id': `${home}#business` }, primaryImageOfPage: ogImage,
+    },
+  ],
+};
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+{!noindex && <link rel="canonical" href={canonical} />}
+{!noindex && <link rel="alternate" hreflang="en" href={abs(PATHS.en)} />}
+{!noindex && <link rel="alternate" hreflang="fr" href={abs(PATHS.fr)} />}
+{!noindex && <link rel="alternate" hreflang="x-default" href={abs(PATHS.en)} />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={OG_LOCALE[lang]} />
+<meta property="og:locale:alternate" content={OG_LOCALE[other]} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={t('ogAlt')} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

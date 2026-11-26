@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import { useT, PATHS } from '../../i18n/utils.js';
+const t = useT('fr');
+---
+<Base lang="fr" title={t('metaTitle')} description={t('metaDesc')} path={PATHS.fr}>
+  <Home lang="fr" />
+</Base>

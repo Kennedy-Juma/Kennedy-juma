@@ -1,0 +1,28 @@
+---
+import { useT } from '../i18n/utils.js';
+import { SITE } from '../config.js';
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<!-- ============ FOOTER ============ -->
+  <footer class="border-t border-ink bg-paper">
+    <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+      <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <p class="font-serif text-3xl" data-config="name">{SITE.name}</p>
+          <p class="mt-2 text-sm text-ink-soft" data-i18n="footTag">{t('footTag')}</p>
+        </div>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[.12em] text-ink-soft">
+          <li><a href="#home" class="nav-link" data-i18n="navHome">{t('navHome')}</a></li>
+          <li><a href="#services" class="nav-link" data-i18n="navServices">{t('navServices')}</a></li>
+          <li><a href="#about" class="nav-link" data-i18n="navAbout">{t('navAbout')}</a></li>
+          <li><a href="#testimonials" class="nav-link" data-i18n="navTestimonials">{t('navTestimonials')}</a></li>
+          <li><a href="#contact" class="nav-link" data-i18n="navContact">{t('navContact')}</a></li>
+          <li><a href="#contact" data-intent="translation" class="intent-link nav-link text-slate" data-i18n="navQuote">{t('navQuote')}</a></li>
+        </ul>
+      </div>
+      <div class="mt-10 flex flex-col justify-between gap-3 border-t border-ink/15 pt-5 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft sm:flex-row">
+        <p>© <span id="year">{new Date().getFullYear()}</span> <span data-config="name">{SITE.name}</span>. <span data-i18n="rights">{t('rights')}</span></p>
+      </div>
+    </div>
+  </footer>

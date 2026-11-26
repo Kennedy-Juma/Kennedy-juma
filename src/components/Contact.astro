@@ -1,0 +1,37 @@
+---
+import { useT } from '../i18n/utils.js';
+import { SITE } from '../config.js';
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<!-- ============ CONTACT ============ -->
+    <section id="contact" class="border-t border-ink/15 bg-paper-band py-20 lg:py-28">
+      <div class="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr]">
+        <div class="fade-swap" data-swap>
+          <p class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">04 — <span data-i18n="ctEyebrow">{t('ctEyebrow')}</span></p>
+          <h2 class="mt-4 font-serif text-[2.6rem] leading-[1.05] tracking-[-.01em] sm:text-6xl" data-i18n="ctTitle">{t('ctTitle')}</h2>
+          <p class="mt-6 text-[17px] leading-relaxed text-ink-soft" data-i18n="ctSub">{t('ctSub')}</p>
+          <dl class="mt-10 border-t border-ink/15 text-[15px]">
+            <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-ink/15 py-4"><dt class="pt-0.5 font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft" data-i18n="lEmail">{t('lEmail')}</dt><dd><a href={`mailto:${SITE.email}`} data-config-link="email" class="link-u">{SITE.email}</a></dd></div>
+            <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-ink/15 py-4"><dt class="pt-0.5 font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft" data-i18n="lPhone">{t('lPhone')}</dt><dd><a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`} data-config-link=\"phone\" class="link-u">{SITE.phone}</a></dd></div>
+            <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-ink/15 py-4"><dt class="pt-0.5 font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft" data-i18n="lLoc">{t('lLoc')}</dt><dd data-i18n="ctLoc">{t('ctLoc')}</dd></div>
+          </dl>
+        </div>
+
+        <div class="grid content-start border-t border-ink sm:grid-cols-2">
+          <article class="flex flex-col border-b border-ink/15 py-8 sm:border-b-0 sm:pr-8">
+            <p class="font-mono text-[11px] uppercase tracking-[.14em] text-slate">A — <span data-i18n="tabTranslation">{t('tabTranslation')}</span></p>
+            <h3 class="mt-4 font-serif text-3xl leading-tight" data-i18n="ctCardTrTitle">{t('ctCardTrTitle')}</h3>
+            <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft" data-i18n="ctCardTrText">{t('ctCardTrText')}</p>
+            <button type="button" data-intent="translation" class="intent-link btn btn-tr mt-7 self-start"><span data-i18n="ctaQuote">{t('ctaQuote')}</span><span aria-hidden="true">→</span></button>
+          </article>
+          <article class="flex flex-col py-8 sm:border-l sm:border-ink/15 sm:pl-8">
+            <p class="font-mono text-[11px] uppercase tracking-[.14em] text-terra">B — <span data-i18n="tabTours">{t('tabTours')}</span></p>
+            <h3 class="mt-4 font-serif text-3xl leading-tight" data-i18n="ctCardToTitle">{t('ctCardToTitle')}</h3>
+            <p class="mt-3 flex-1 text-[15px] leading-relaxed text-ink-soft" data-i18n="ctCardToText">{t('ctCardToText')}</p>
+            <button type="button" data-intent="tour" class="intent-link btn btn-to mt-7 self-start"><span data-i18n="ctaTour">{t('ctaTour')}</span><span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+  

@@ -1,0 +1,55 @@
+---
+import { useT } from '../i18n/utils.js';
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<!-- ============ HERO ============ -->
+    <section id="home" class="pt-16">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <!-- Masthead line -->
+        <div class="flex items-center justify-between gap-4 border-b border-ink/15 py-4 font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">
+          <h1 data-i18n="h1Seo">{t('h1Seo')}</h1>
+          <span class="hidden sm:inline" data-i18n="mastRight">{t('mastRight')}</span>
+        </div>
+
+        <div class="fade-swap grid gap-10 py-14 lg:grid-cols-[1.45fr_1px_1fr] lg:gap-14 lg:py-24" data-swap>
+          <p class="font-serif text-[2.9rem] font-normal leading-[1.02] tracking-[-.015em] sm:text-7xl lg:text-[5.4rem]">
+            <span class="block" data-i18n="heroH1a">{t('heroH1a')}</span>
+            <span class="mt-1 block italic text-terra" data-i18n="heroH1b">{t('heroH1b')}</span>
+          </p>
+
+          <div class="hidden bg-ink/15 lg:block" aria-hidden="true"></div>
+
+          <div class="flex flex-col justify-end border-t border-ink/15 pt-8 lg:border-t-0 lg:pt-0">
+            <p class="font-mono text-[11px] uppercase tracking-[.14em] text-slate" data-i18n="heroEyebrow">{t('heroEyebrow')}</p>
+            <p class="mt-4 text-[17px] leading-relaxed text-ink-soft" data-i18n="heroSub">{t('heroSub')}</p>
+            <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
+              <a href="#contact" data-intent="translation" class="intent-link btn btn-tr whitespace-nowrap"><span data-i18n="ctaQuote">{t('ctaQuote')}</span><span aria-hidden="true">→</span></a>
+              <a href="#contact" data-intent="tour" class="intent-link link-u whitespace-nowrap text-[15px] font-semibold text-terra"><span data-i18n="ctaTour">{t('ctaTour')}</span> <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Figures -->
+        <dl class="grid grid-cols-3 border-y border-ink/15">
+          <div class="py-6 pr-4"><dt class="sr-only" data-i18n="statYearsLabel">{t('statYearsLabel')}</dt><dd class="font-serif text-4xl sm:text-5xl">12<span class="text-ink-mute">+</span></dd><dd class="mt-2 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft sm:text-[11px]" data-i18n="statYears">{t('statYears')}</dd></div>
+          <div class="border-l border-ink/15 py-6 pl-4 pr-4 sm:pl-8"><dt class="sr-only" data-i18n="statWordsLabel">{t('statWordsLabel')}</dt><dd class="font-serif text-4xl sm:text-5xl">1.4<span class="text-ink-mute">M</span></dd><dd class="mt-2 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft sm:text-[11px]" data-i18n="statWords">{t('statWords')}</dd></div>
+          <div class="border-l border-ink/15 py-6 pl-4 sm:pl-8"><dt class="sr-only" data-i18n="statToursLabel">{t('statToursLabel')}</dt><dd class="font-serif text-4xl sm:text-5xl">650<span class="text-ink-mute">+</span></dd><dd class="mt-2 font-mono text-[10.5px] uppercase tracking-[.12em] text-ink-soft sm:text-[11px]" data-i18n="statTours">{t('statTours')}</dd></div>
+        </dl>
+
+        <!-- Specimen: one line from each practice -->
+        <div class="grid border-b border-ink/15 md:grid-cols-2" aria-hidden="true">
+          <div class="py-8 md:pr-10">
+            <p class="font-mono text-[11px] uppercase tracking-[.14em] text-slate">i. FR → EN · <span data-i18n="heroCardTag">{t('heroCardTag')}</span></p>
+            <p class="mt-4 font-serif text-lg italic leading-snug text-ink-mute">« Les parties conviennent de ce qui suit… »</p>
+            <p class="mt-1 font-serif text-2xl leading-snug">“The parties hereby agree as follows…”</p>
+          </div>
+          <div class="border-t border-ink/15 py-8 md:border-l md:border-t-0 md:pl-10">
+            <p class="font-mono text-[11px] uppercase tracking-[.14em] text-terra" data-i18n="specToMeta">{t('specToMeta')}</p>
+            <p class="mt-4 font-serif text-2xl leading-snug"><span data-i18n="specToA">{t('specToA')}</span> <span class="italic" data-i18n="specToB">{t('specToB')}</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
