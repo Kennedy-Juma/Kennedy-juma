@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kennedy-juma.github.io/Kennedy-juma/sitemap-index.xml
