@@ -3,283 +3,203 @@ import { useT, priceHTML, withBase } from '../i18n/utils.js';
 const { lang } = Astro.props;
 const t = useT(lang);
 ---
-<!-- ============ SERVICES ============ -->
-    <section id="services" class="py-20 lg:py-28">
-      <div class="mx-auto max-w-6xl px-5 sm:px-8">
-        <div class="fade-swap grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-end" data-swap>
-          <div>
-            <p class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">01 — <span data-i18n="navServices">{t('navServices')}</span></p>
-            <h2 class="mt-4 font-serif text-[2.6rem] leading-[1.05] tracking-[-.01em] sm:text-6xl" data-i18n="svcTitle">{t('svcTitle')}</h2>
+<section id="services" class="bg-paper-band py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <h2 class="h2"><span class="block">{t('svcTitle')}</span><span class="block">{t('svcEyebrow')}</span></h2>
+      <p class="max-w-md text-[16px] leading-relaxed text-ink-soft">{t('svcSub')}</p>
+    </div>
+
+    <div role="tablist" aria-label={t('navServices')} class="mt-10 inline-flex max-w-full gap-1 rounded-full bg-white p-1.5 shadow-card">
+      <button role="tab" id="tab-translation" aria-controls="panel-translation" aria-selected="true" tabindex="0" class="svc-tab inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-[16px] font-semibold transition sm:px-7">
+        <span class="h-2 w-2 rounded-full bg-teal" aria-hidden="true"></span>{t('tabTranslation')}
+      </button>
+      <button role="tab" id="tab-tours" aria-controls="panel-tours" aria-selected="false" tabindex="-1" class="svc-tab inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-display text-[16px] font-semibold transition sm:px-7">
+        <span class="h-2 w-2 rounded-full bg-orange" aria-hidden="true"></span>{t('tabTours')}
+      </button>
+    </div>
+
+    <!-- Translation -->
+    <div id="panel-translation" role="tabpanel" aria-labelledby="tab-translation" tabindex="0" class="panel-enter mt-10 focus:outline-none">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div>
+          <h3 class="font-display text-[1.7rem] font-semibold leading-tight text-navy">{t('trTitle')}</h3>
+          <p class="mt-4 leading-relaxed text-ink-soft">{t('trBody')}</p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <div class="card flex gap-3 p-5"><span class="icon-sq bg-teal text-white"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path stroke-linecap="round" d="M12 7.5V12l3 2"/></svg></span><div><p class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('trSpeedLabel')}</p><p class="font-display text-xl font-bold text-navy">48 h</p><p class="mt-1 text-[13.5px] leading-snug text-ink-soft">{t('trSpeed')}</p></div></div>
+            <div class="card flex gap-3 p-5"><span class="icon-sq bg-sun text-navy"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg></span><div><p class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('trQaLabel')}</p><p class="font-display text-xl font-bold text-navy">{t('trQaHead')}</p><p class="mt-1 text-[13.5px] leading-snug text-ink-soft">{t('trQa')}</p></div></div>
           </div>
-          <p class="max-w-xl text-[17px] leading-relaxed text-ink-soft lg:justify-self-end" data-i18n="svcSub">{t('svcSub')}</p>
+          <a href="#contact" data-intent="translation" class="intent-link btn btn-tr mt-7">{t('ctaQuote')}<span aria-hidden="true">→</span></a>
         </div>
-
-        <!-- Tabs -->
-        <div role="tablist" aria-label={t('navServices')} class="mt-12 flex gap-8 border-b border-ink/15">
-          <button role="tab" id="tab-translation" aria-controls="panel-translation" aria-selected="true" tabindex="0" class="svc-tab -mb-px border-b-2 pb-4 text-left transition">
-            <span class="block font-mono text-[11px] uppercase tracking-[.14em] text-slate" data-i18n="trackA">{t('trackA')}</span>
-            <span class="mt-1 block font-serif text-2xl sm:text-3xl" data-i18n="tabTranslation">{t('tabTranslation')}</span>
-          </button>
-          <button role="tab" id="tab-tours" aria-controls="panel-tours" aria-selected="false" tabindex="-1" class="svc-tab -mb-px border-b-2 pb-4 text-left transition">
-            <span class="block font-mono text-[11px] uppercase tracking-[.14em] text-terra" data-i18n="trackB">{t('trackB')}</span>
-            <span class="mt-1 block font-serif text-2xl sm:text-3xl" data-i18n="tabTours">{t('tabTours')}</span>
-          </button>
-        </div>
-
-        <!-- Panel A: Translation -->
-        <div id="panel-translation" role="tabpanel" aria-labelledby="tab-translation" tabindex="0" class="panel-enter focus:outline-none">
-          <div class="grid gap-12 pt-12 lg:grid-cols-[1fr_1px_1.1fr] lg:gap-14">
-            <div class="fade-swap" data-swap>
-              <h3 class="font-serif text-3xl leading-tight sm:text-[2.1rem]" data-i18n="trTitle">{t('trTitle')}</h3>
-              <p class="mt-5 leading-relaxed text-ink-soft" data-i18n="trBody">{t('trBody')}</p>
-              <dl class="mt-8 border-t border-ink/15">
-                <div class="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-ink/15 py-4">
-                  <dt class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft" data-i18n="trSpeedLabel">{t('trSpeedLabel')}</dt>
-                  <dd><span class="font-serif text-2xl">48 h</span><span class="mt-1 block text-sm text-ink-soft" data-i18n="trSpeed">{t('trSpeed')}</span></dd>
-                </div>
-                <div class="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-ink/15 py-4">
-                  <dt class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft" data-i18n="trQaLabel">{t('trQaLabel')}</dt>
-                  <dd><span class="font-serif text-2xl" data-i18n="trQaHead">{t('trQaHead')}</span><span class="mt-1 block text-sm text-ink-soft" data-i18n="trQa">{t('trQa')}</span></dd>
-                </div>
-              </dl>
-              <a href="#contact" data-intent="translation" class="intent-link btn btn-tr mt-8"><span data-i18n="ctaQuote">{t('ctaQuote')}</span><span aria-hidden="true">→</span></a>
-            </div>
-
-            <div class="hidden bg-ink/15 lg:block" aria-hidden="true"></div>
-
-            <div>
-              <p class="fade-swap font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft" data-swap data-i18n="trDocsLabel">{t('trDocsLabel')}</p>
-              <ol class="mt-4 border-t border-ink/15">
-                <li class="group grid grid-cols-[2.5rem_1fr] gap-3 border-b border-ink/15 py-5">
-                  <span class="pt-1 font-mono text-[12px] text-slate">i.</span>
-                  <div><h4 class="font-serif text-xl transition group-hover:text-slate" data-i18n="docBiz">{t('docBiz')}</h4><p class="mt-1 text-sm text-ink-soft" data-i18n="docBizD">{t('docBizD')}</p></div>
-                </li>
-                <li class="group grid grid-cols-[2.5rem_1fr] gap-3 border-b border-ink/15 py-5">
-                  <span class="pt-1 font-mono text-[12px] text-slate">ii.</span>
-                  <div><h4 class="font-serif text-xl transition group-hover:text-slate" data-i18n="docTour">{t('docTour')}</h4><p class="mt-1 text-sm text-ink-soft" data-i18n="docTourD">{t('docTourD')}</p></div>
-                </li>
-                <li class="group grid grid-cols-[2.5rem_1fr] gap-3 border-b border-ink/15 py-5">
-                  <span class="pt-1 font-mono text-[12px] text-slate">iii.</span>
-                  <div><h4 class="font-serif text-xl transition group-hover:text-slate" data-i18n="docEd">{t('docEd')}</h4><p class="mt-1 text-sm text-ink-soft" data-i18n="docEdD">{t('docEdD')}</p></div>
-                </li>
-                <li class="group grid grid-cols-[2.5rem_1fr] gap-3 border-b border-ink/15 py-5">
-                  <span class="pt-1 font-mono text-[12px] text-slate">iv.</span>
-                  <div><h4 class="font-serif text-xl transition group-hover:text-slate" data-i18n="docAc">{t('docAc')}</h4><p class="mt-1 text-sm text-ink-soft" data-i18n="docAcD">{t('docAcD')}</p></div>
-                </li>
-              </ol>
-            </div>
-          </div>
-
-          <!-- Before & After -->
-          <div class="mt-16 border border-ink/15 bg-paper-ivory">
-            <div class="flex flex-col gap-5 border-b border-ink/15 px-6 pt-6 sm:flex-row sm:items-end sm:justify-between sm:px-8">
-              <div class="pb-0 sm:pb-5">
-                <h4 class="font-serif text-2xl" data-i18n="sampleTitle">{t('sampleTitle')}</h4>
-                <p class="mt-1 text-sm text-ink-soft" data-i18n="sampleSub">{t('sampleSub')}</p>
-              </div>
-              <div role="tablist" aria-label={t('ariaSamples')} class="flex gap-6">
-                <button role="tab" id="stab-biz" aria-controls="sample-biz" aria-selected="true" tabindex="0" class="sample-tab -mb-px border-b-2 pb-4 font-mono text-[11px] uppercase tracking-[.12em] transition" data-i18n="sampleBiz">{t('sampleBiz')}</button>
-                <button role="tab" id="stab-tour" aria-controls="sample-tour" aria-selected="false" tabindex="-1" class="sample-tab -mb-px border-b-2 pb-4 font-mono text-[11px] uppercase tracking-[.12em] transition" data-i18n="sampleTour">{t('sampleTour')}</button>
-              </div>
-            </div>
-
-            <div id="sample-biz" role="tabpanel" aria-labelledby="stab-biz" class="sample-panel grid md:grid-cols-2">
-              <div class="border-b border-ink/15 p-6 sm:p-8 md:border-b-0 md:border-r">
-                <p class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">FR — <span data-i18n="original">{t('original')}</span></p>
-                <p lang="fr" class="mt-4 font-serif text-[19px] italic leading-relaxed text-ink-soft">« Le Prestataire s'engage à mettre en œuvre tous les moyens nécessaires à la bonne exécution de la mission. Toute modification du périmètre fera l'objet d'un avenant signé par les deux Parties, sans préjudice des délais convenus. »</p>
-              </div>
-              <div class="p-6 sm:p-8">
-                <p class="font-mono text-[11px] uppercase tracking-[.14em] text-slate">EN — <span data-i18n="localised">{t('localised')}</span></p>
-                <p lang="en" class="mt-4 font-serif text-[19px] leading-relaxed">“The Service Provider shall use all reasonable endeavours to perform the Services properly. Any change to the scope of work must be set out in a written amendment signed by both Parties and shall not affect the agreed timelines.”</p>
-                <p class="mt-6 border-t border-ink/15 pt-4 text-[13px] leading-relaxed text-ink-soft" data-i18n="sampleBizNote">{t('sampleBizNote')}</p>
-              </div>
-            </div>
-
-            <div id="sample-tour" role="tabpanel" aria-labelledby="stab-tour" class="sample-panel hidden grid md:grid-cols-2">
-              <div class="border-b border-ink/15 p-6 sm:p-8 md:border-b-0 md:border-r">
-                <p class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">FR — <span data-i18n="original">{t('original')}</span></p>
-                <p lang="fr" class="mt-4 font-serif text-[19px] italic leading-relaxed text-ink-soft">« Niché au cœur de la vieille ville, notre bistrot vous accueille dans une ambiance chaleureuse et conviviale. Laissez-vous tenter par nos spécialités maison, à déguster sans modération avec un verre de vin de la région. »</p>
-              </div>
-              <div class="p-6 sm:p-8">
-                <p class="font-mono text-[11px] uppercase tracking-[.14em] text-slate">EN — <span data-i18n="localised">{t('localised')}</span></p>
-                <p lang="en" class="mt-4 font-serif text-[19px] leading-relaxed">“Tucked away in the heart of the old town, our bistro is the kind of place where you settle in and stay a while. Try our house specialities — best enjoyed slowly, with a glass of local wine.”</p>
-                <p class="mt-6 border-t border-ink/15 pt-4 text-[13px] leading-relaxed text-ink-soft" data-i18n="sampleTourNote">{t('sampleTourNote')}</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- How it works -->
-          <div class="mt-16">
-            <h4 class="fade-swap font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft" data-swap data-i18n="howTitle">{t('howTitle')}</h4>
-            <ol class="mt-5 grid border-t border-ink md:grid-cols-3">
-              <li class="border-b border-ink/15 py-6 md:border-b-0 md:pr-8">
-                <span class="font-mono text-[12px] text-slate">01</span>
-                <h5 class="mt-3 font-serif text-xl" data-i18n="how1">{t('how1')}</h5>
-                <p class="mt-2 text-sm leading-relaxed text-ink-soft" data-i18n="how1D">{t('how1D')}</p>
+        <div>
+          <p class="eyebrow">{t('trDocsLabel')}</p>
+          <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+              <li class="card border-t-4 border-teal p-5">
+                <span class="font-mono text-[11px] text-ink-mute">i.</span>
+                <h4 class="mt-1 font-display text-[17px] font-semibold text-navy">{t('docBiz')}</h4>
+                <p class="mt-1 text-sm leading-relaxed text-ink-soft">{t('docBizD')}</p>
               </li>
-              <li class="border-b border-ink/15 py-6 md:border-b-0 md:border-l md:px-8">
-                <span class="font-mono text-[12px] text-slate">02</span>
-                <h5 class="mt-3 font-serif text-xl" data-i18n="how2">{t('how2')}</h5>
-                <p class="mt-2 text-sm leading-relaxed text-ink-soft" data-i18n="how2D">{t('how2D')}</p>
+              <li class="card border-t-4 border-orange p-5">
+                <span class="font-mono text-[11px] text-ink-mute">ii.</span>
+                <h4 class="mt-1 font-display text-[17px] font-semibold text-navy">{t('docTour')}</h4>
+                <p class="mt-1 text-sm leading-relaxed text-ink-soft">{t('docTourD')}</p>
               </li>
-              <li class="py-6 md:border-l md:border-ink/15 md:pl-8">
-                <span class="font-mono text-[12px] text-slate">03</span>
-                <h5 class="mt-3 font-serif text-xl" data-i18n="how3">{t('how3')}</h5>
-                <p class="mt-2 text-sm leading-relaxed text-ink-soft" data-i18n="how3D">{t('how3D')}</p>
+              <li class="card border-t-4 border-sun p-5">
+                <span class="font-mono text-[11px] text-ink-mute">iii.</span>
+                <h4 class="mt-1 font-display text-[17px] font-semibold text-navy">{t('docEd')}</h4>
+                <p class="mt-1 text-sm leading-relaxed text-ink-soft">{t('docEdD')}</p>
               </li>
-            </ol>
-          </div>
-        </div>
-
-        <!-- Panel B: Tours -->
-        <div id="panel-tours" role="tabpanel" aria-labelledby="tab-tours" tabindex="0" class="hidden focus:outline-none">
-          <div class="fade-swap grid gap-8 pt-12 lg:grid-cols-[1.2fr_1fr] lg:items-end" data-swap>
-            <h3 class="font-serif text-3xl leading-tight sm:text-[2.1rem]" data-i18n="toTitle">{t('toTitle')}</h3>
-            <div>
-              <p class="leading-relaxed text-ink-soft" data-i18n="toBody">{t('toBody')}</p>
-              <a href="#contact" data-intent="tour" class="intent-link btn btn-to mt-6"><span data-i18n="ctaTour">{t('ctaTour')}</span><span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-
-          <!-- Destination-flexible: the core benefit -->
-          <div class="mt-12">
-            <p class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft" data-i18n="flexEyebrow">{t('flexEyebrow')}</p>
-            <div class="mt-4 grid border-t border-ink md:grid-cols-3">
-            <div class="border-b border-ink/15 py-5 md:border-b-0 md:pr-8">
-              <p class="font-mono text-[12px] text-terra">i.</p>
-              <h4 class="mt-2 font-serif text-xl" data-i18n="flex1T">{t('flex1T')}</h4>
-              <p class="mt-1.5 text-sm leading-relaxed text-ink-soft" data-i18n="flex1D">{t('flex1D')}</p>
-            </div>
-            <div class="border-b border-ink/15 py-5 md:border-b-0 md:border-l md:border-ink/15 md:px-8">
-              <p class="font-mono text-[12px] text-terra">ii.</p>
-              <h4 class="mt-2 font-serif text-xl" data-i18n="flex2T">{t('flex2T')}</h4>
-              <p class="mt-1.5 text-sm leading-relaxed text-ink-soft" data-i18n="flex2D">{t('flex2D')}</p>
-            </div>
-            <div class="border-b border-ink/15 py-5 md:border-b-0 md:border-l md:border-ink/15 md:pl-8">
-              <p class="font-mono text-[12px] text-terra">iii.</p>
-              <h4 class="mt-2 font-serif text-xl" data-i18n="flex3T">{t('flex3T')}</h4>
-              <p class="mt-1.5 text-sm leading-relaxed text-ink-soft" data-i18n="flex3D">{t('flex3D')}</p>
-            </div>
-            </div>
-          </div>
-
-          <!-- Gallery (opens lightbox) -->
-          <ul class="mt-12 grid grid-cols-3 gap-3 sm:gap-5" aria-label={t('ariaGallery')}>
-            <li>
-              <button type="button" class="gal-item group block w-full text-left" data-index="0">
-                <span class="block aspect-[4/5] overflow-hidden bg-cream-200 sm:aspect-[4/3]"><img src={withBase('/illustrations/fig-1.svg')} width="400" height="300" alt="" loading="lazy" class="img-fallback h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" /></span>
-                <span class="mt-2.5 block font-mono text-[10px] uppercase leading-snug tracking-[.12em] text-ink-soft sm:text-[11px]">Fig. 1 — <span data-i18n="gal1">{t('gal1')}</span></span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="gal-item group block w-full text-left" data-index="1">
-                <span class="block aspect-[4/5] overflow-hidden bg-cream-200 sm:aspect-[4/3]"><img src={withBase('/illustrations/fig-2.svg')} width="400" height="300" alt="" loading="lazy" class="img-fallback h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" /></span>
-                <span class="mt-2.5 block font-mono text-[10px] uppercase leading-snug tracking-[.12em] text-ink-soft sm:text-[11px]">Fig. 2 — <span data-i18n="gal2">{t('gal2')}</span></span>
-              </button>
-            </li>
-            <li>
-              <button type="button" class="gal-item group block w-full text-left" data-index="2">
-                <span class="block aspect-[4/5] overflow-hidden bg-cream-200 sm:aspect-[4/3]"><img src={withBase('/illustrations/fig-3.svg')} width="400" height="300" alt="" loading="lazy" class="img-fallback h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" /></span>
-                <span class="mt-2.5 block font-mono text-[10px] uppercase leading-snug tracking-[.12em] text-ink-soft sm:text-[11px]">Fig. 3 — <span data-i18n="gal3">{t('gal3')}</span></span>
-              </button>
-            </li>
+              <li class="card border-t-4 border-lime-deep p-5">
+                <span class="font-mono text-[11px] text-ink-mute">iv.</span>
+                <h4 class="mt-1 font-display text-[17px] font-semibold text-navy">{t('docAc')}</h4>
+                <p class="mt-1 text-sm leading-relaxed text-ink-soft">{t('docAcD')}</p>
+              </li>
           </ul>
-
-          <!-- Tour packages -->
-          <div class="mt-14 grid border-t border-ink lg:grid-cols-3 lg:items-start">
-            <article class="flex flex-col py-8 border-b border-ink/15 lg:border-b-0 lg:pr-7">
-              <div class="grid h-52 grid-cols-3 grid-rows-2 gap-px border border-ink/15 bg-ink/15">
-                <div class="col-span-2 row-span-2 grid place-items-center text-ink/35" style="background:#D8CFBF" role="img" aria-label={t('ph1a')}><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-                <div style="background:#E6DFD2" role="img" aria-label={t('ph1b')}></div>
-                <div style="background:#CBC1AF" role="img" aria-label={t('ph1c')}></div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <span class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">No. 01</span>
-              </div>
-              <h4 class="mt-2 font-serif text-[1.65rem] leading-tight" data-i18n="t1">{t('t1')}</h4>
-              <p class="mt-2 font-mono text-[11px] uppercase leading-relaxed tracking-[.1em] text-terra" data-i18n="t1Meta">{t('t1Meta')}</p>
-              <p class="mt-3 min-h-[4.5rem] text-sm leading-relaxed text-ink-soft" data-i18n="t1D">{t('t1D')}</p>
-              <dl class="mt-6 grid grid-cols-3 border-y border-ink/15">
-                <div class="py-3 pr-2"><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="dur">{t('dur')}</dt><dd class="mt-1 font-serif text-lg" data-i18n="t1Dur">{t('t1Dur')}</dd></div>
-                <div class="border-l border-ink/15 py-3 pl-3"><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="grp">{t('grp')}</dt><dd class="mt-1 font-serif text-lg">1–10</dd></div>
-                <div class="border-l border-ink/15 py-3 pl-3"><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="from">{t('from')}</dt><dd class="mt-1 font-serif text-lg" data-price="half-day"><Fragment set:html={priceHTML(lang, 'half-day')} /></dd></div>
-              </dl>
-              <details class="tour-details border-b border-ink/15">
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-sm font-semibold transition hover:text-terra">
-                  <span data-i18n="detailsToggle">{t('detailsToggle')}</span><span class="relative block h-3 w-3 shrink-0" aria-hidden="true"><span class="absolute left-0 top-1/2 h-px w-3 bg-current"></span><span class="acc-plus-v absolute left-1/2 top-0 h-3 w-px bg-current transition-transform duration-300"></span></span>
-                </summary>
-                <dl class="details-body space-y-4 pb-5 text-sm">
-                  <div><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="lInc">{t('lInc')}</dt><dd class="mt-1 text-ink" data-i18n="t1Inc">{t('t1Inc')}</dd></div>
-                  <div><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="lPace">{t('lPace')}</dt><dd class="mt-1 text-ink" data-i18n="t1Pace">{t('t1Pace')}</dd></div>
-                  <div><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="lMeet">{t('lMeet')}</dt><dd class="mt-1 text-ink" data-i18n="t1Meet">{t('t1Meet')}</dd></div>
-                  <div class="border-l border-terra pl-3"><dd class="text-ink-soft"><strong class="font-semibold text-ink" data-i18n="lCancel">{t('lCancel')}</strong> — <span data-i18n="cancelText">{t('cancelText')}</span></dd></div>
-                </dl>
-              </details>
-              <button type="button" data-tour="half-day" class="book-tour btn btn-line-to w-full mt-6"><span data-i18n="bookThis">{t('bookThis')}</span><span aria-hidden="true">→</span></button>
-            </article>
-            <article class="flex flex-col py-8 border-b border-ink/15 lg:border-b-0 lg:border-l lg:border-ink/15 lg:px-7">
-              <div class="grid h-52 grid-cols-3 grid-rows-2 gap-px border border-ink/15 bg-ink/15">
-                <div class="col-span-2 row-span-2 grid place-items-center text-ink/35" style="background:#C9B5A6" role="img" aria-label={t('ph2a')}><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-                <div style="background:#DCCBBE" role="img" aria-label={t('ph2b')}></div>
-                <div style="background:#B9A08F" role="img" aria-label={t('ph2c')}></div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <span class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">No. 02</span><span class="font-mono text-[11px] uppercase tracking-[.14em] text-terra" data-i18n="popular">{t('popular')}</span>
-              </div>
-              <h4 class="mt-2 font-serif text-[1.65rem] leading-tight" data-i18n="t2">{t('t2')}</h4>
-              <p class="mt-2 font-mono text-[11px] uppercase leading-relaxed tracking-[.1em] text-terra" data-i18n="t2Meta">{t('t2Meta')}</p>
-              <p class="mt-3 min-h-[4.5rem] text-sm leading-relaxed text-ink-soft" data-i18n="t2D">{t('t2D')}</p>
-              <dl class="mt-6 grid grid-cols-3 border-y border-ink/15">
-                <div class="py-3 pr-2"><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="dur">{t('dur')}</dt><dd class="mt-1 font-serif text-lg" data-i18n="t2Dur">{t('t2Dur')}</dd></div>
-                <div class="border-l border-ink/15 py-3 pl-3"><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="grp">{t('grp')}</dt><dd class="mt-1 font-serif text-lg">2–8</dd></div>
-                <div class="border-l border-ink/15 py-3 pl-3"><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="from">{t('from')}</dt><dd class="mt-1 font-serif text-lg" data-price="full-day"><Fragment set:html={priceHTML(lang, 'full-day')} /></dd></div>
-              </dl>
-              <details class="tour-details border-b border-ink/15">
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-sm font-semibold transition hover:text-terra">
-                  <span data-i18n="detailsToggle">{t('detailsToggle')}</span><span class="relative block h-3 w-3 shrink-0" aria-hidden="true"><span class="absolute left-0 top-1/2 h-px w-3 bg-current"></span><span class="acc-plus-v absolute left-1/2 top-0 h-3 w-px bg-current transition-transform duration-300"></span></span>
-                </summary>
-                <dl class="details-body space-y-4 pb-5 text-sm">
-                  <div><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="lInc">{t('lInc')}</dt><dd class="mt-1 text-ink" data-i18n="t2Inc">{t('t2Inc')}</dd></div>
-                  <div><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="lPace">{t('lPace')}</dt><dd class="mt-1 text-ink" data-i18n="t2Pace">{t('t2Pace')}</dd></div>
-                  <div><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="lMeet">{t('lMeet')}</dt><dd class="mt-1 text-ink" data-i18n="t2Meet">{t('t2Meet')}</dd></div>
-                  <div class="border-l border-terra pl-3"><dd class="text-ink-soft"><strong class="font-semibold text-ink" data-i18n="lCancel">{t('lCancel')}</strong> — <span data-i18n="cancelText">{t('cancelText')}</span></dd></div>
-                </dl>
-              </details>
-              <button type="button" data-tour="full-day" class="book-tour btn btn-to w-full mt-6"><span data-i18n="bookThis">{t('bookThis')}</span><span aria-hidden="true">→</span></button>
-            </article>
-            <article class="flex flex-col py-8  lg:border-l lg:border-ink/15 lg:pl-7">
-              <div class="grid h-52 grid-cols-3 grid-rows-2 gap-px border border-ink/15 bg-ink/15">
-                <div class="col-span-2 row-span-2 grid place-items-center text-ink/35" style="background:#BFC8CF" role="img" aria-label={t('ph3a')}><svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-                <div style="background:#E2DED4" role="img" aria-label={t('ph3b')}></div>
-                <div style="background:#D0D6D9" role="img" aria-label={t('ph3c')}></div>
-              </div>
-              <div class="mt-6 flex items-center justify-between gap-3">
-                <span class="font-mono text-[11px] uppercase tracking-[.14em] text-ink-soft">No. 03</span>
-              </div>
-              <h4 class="mt-2 font-serif text-[1.65rem] leading-tight" data-i18n="t3">{t('t3')}</h4>
-              <p class="mt-2 font-mono text-[11px] uppercase leading-relaxed tracking-[.1em] text-terra" data-i18n="t3Meta">{t('t3Meta')}</p>
-              <p class="mt-3 min-h-[4.5rem] text-sm leading-relaxed text-ink-soft" data-i18n="t3D">{t('t3D')}</p>
-              <dl class="mt-6 grid grid-cols-3 border-y border-ink/15">
-                <div class="py-3 pr-2"><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="dur">{t('dur')}</dt><dd class="mt-1 font-serif text-lg" data-i18n="t3Dur">{t('t3Dur')}</dd></div>
-                <div class="border-l border-ink/15 py-3 pl-3"><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="grp">{t('grp')}</dt><dd class="mt-1 font-serif text-lg">1–6</dd></div>
-                <div class="border-l border-ink/15 py-3 pl-3"><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="from">{t('from')}</dt><dd class="mt-1 font-serif text-lg" data-price="custom"><Fragment set:html={priceHTML(lang, 'custom')} /></dd></div>
-              </dl>
-              <details class="tour-details border-b border-ink/15">
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-sm font-semibold transition hover:text-terra">
-                  <span data-i18n="detailsToggle">{t('detailsToggle')}</span><span class="relative block h-3 w-3 shrink-0" aria-hidden="true"><span class="absolute left-0 top-1/2 h-px w-3 bg-current"></span><span class="acc-plus-v absolute left-1/2 top-0 h-3 w-px bg-current transition-transform duration-300"></span></span>
-                </summary>
-                <dl class="details-body space-y-4 pb-5 text-sm">
-                  <div><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="lInc">{t('lInc')}</dt><dd class="mt-1 text-ink" data-i18n="t3Inc">{t('t3Inc')}</dd></div>
-                  <div><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="lPace">{t('lPace')}</dt><dd class="mt-1 text-ink" data-i18n="t3Pace">{t('t3Pace')}</dd></div>
-                  <div><dt class="font-mono text-[10px] uppercase tracking-[.12em] text-ink-soft" data-i18n="lMeet">{t('lMeet')}</dt><dd class="mt-1 text-ink" data-i18n="t3Meet">{t('t3Meet')}</dd></div>
-                  <div class="border-l border-terra pl-3"><dd class="text-ink-soft"><strong class="font-semibold text-ink" data-i18n="lCancel">{t('lCancel')}</strong> — <span data-i18n="cancelText">{t('cancelText')}</span></dd></div>
-                </dl>
-              </details>
-              <button type="button" data-tour="custom" class="book-tour btn btn-line-to w-full mt-6"><span data-i18n="planThis">{t('planThis')}</span><span aria-hidden="true">→</span></button>
-            </article>
-          </div>
         </div>
       </div>
-    </section>
 
-    
+      <div class="card mt-10 overflow-hidden">
+        <div class="flex flex-col gap-4 px-6 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h4 class="font-display text-xl font-semibold text-navy">{t('sampleTitle')}</h4>
+            <p class="mt-1 text-sm text-ink-soft">{t('sampleSub')}</p>
+          </div>
+          <div role="tablist" aria-label={t('ariaSamples')} class="inline-flex self-start rounded-full bg-paper p-1">
+            <button role="tab" id="stab-biz" aria-controls="sample-biz" aria-selected="true" tabindex="0" class="sample-tab rounded-full px-4 py-2 text-[13px] font-semibold transition">{t('sampleBiz')}</button>
+            <button role="tab" id="stab-tour" aria-controls="sample-tour" aria-selected="false" tabindex="-1" class="sample-tab rounded-full px-4 py-2 text-[13px] font-semibold transition">{t('sampleTour')}</button>
+          </div>
+        </div>
+          <div id="sample-biz" role="tabpanel" aria-labelledby="stab-biz" class="sample-panel grid gap-4 p-4 sm:p-5 md:grid-cols-2">
+            <div class="rounded-2xl bg-paper p-6">
+              <span class="chip bg-white text-ink-soft">FR · {t('original')}</span>
+              <p lang="fr" class="mt-4 text-[16px] italic leading-relaxed text-ink-soft">« Le Prestataire s'engage à mettre en œuvre tous les moyens nécessaires à la bonne exécution de la mission. Toute modification du périmètre fera l'objet d'un avenant signé par les deux Parties, sans préjudice des délais convenus. »</p>
+            </div>
+            <div class="rounded-2xl bg-lime-soft p-6">
+              <span class="chip bg-white text-navy">EN · {t('localised')}</span>
+              <p lang="en" class="mt-4 text-[16px] leading-relaxed text-navy">“The Service Provider shall use all reasonable endeavours to perform the Services properly. Any change to the scope of work must be set out in a written amendment signed by both Parties and shall not affect the agreed timelines.”</p>
+              <p class="mt-5 border-t border-navy/10 pt-4 text-[13px] leading-relaxed text-ink-soft">{t('sampleBizNote')}</p>
+            </div>
+          </div>
+          <div id="sample-tour" role="tabpanel" aria-labelledby="stab-tour" class="sample-panel hidden grid gap-4 p-4 sm:p-5 md:grid-cols-2">
+            <div class="rounded-2xl bg-paper p-6">
+              <span class="chip bg-white text-ink-soft">FR · {t('original')}</span>
+              <p lang="fr" class="mt-4 text-[16px] italic leading-relaxed text-ink-soft">« Niché au cœur de la vieille ville, notre bistrot vous accueille dans une ambiance chaleureuse et conviviale. Laissez-vous tenter par nos spécialités maison, à déguster sans modération avec un verre de vin de la région. »</p>
+            </div>
+            <div class="rounded-2xl bg-lime-soft p-6">
+              <span class="chip bg-white text-navy">EN · {t('localised')}</span>
+              <p lang="en" class="mt-4 text-[16px] leading-relaxed text-navy">“Tucked away in the heart of the old town, our bistro is the kind of place where you settle in and stay a while. Try our house specialities — best enjoyed slowly, with a glass of local wine.”</p>
+              <p class="mt-5 border-t border-navy/10 pt-4 text-[13px] leading-relaxed text-ink-soft">{t('sampleTourNote')}</p>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <!-- Tours -->
+    <div id="panel-tours" role="tabpanel" aria-labelledby="tab-tours" tabindex="0" class="mt-10 hidden focus:outline-none">
+      <div class="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <h3 class="font-display text-[1.7rem] font-semibold leading-tight text-navy">{t('toTitle')}</h3>
+        <div>
+          <p class="leading-relaxed text-ink-soft">{t('toBody')}</p>
+          <a href="#contact" data-intent="tour" class="intent-link btn btn-to mt-5">{t('ctaTour')}<span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label={t('ariaGallery')}>
+          <li>
+            <button type="button" class="gal-item group block w-full overflow-hidden rounded-2xl bg-white text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-lift" data-index="0">
+              <span class="block aspect-[4/3] overflow-hidden bg-cream-200"><img src={withBase('/illustrations/fig-1.svg')} width="400" height="300" alt="" loading="lazy" class="img-fallback h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" /></span>
+              <span class="block px-4 py-3 font-display text-[15px] font-semibold text-navy" data-i18n="gal1">{t('gal1')}</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="gal-item group block w-full overflow-hidden rounded-2xl bg-white text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-lift" data-index="1">
+              <span class="block aspect-[4/3] overflow-hidden bg-cream-200"><img src={withBase('/illustrations/fig-2.svg')} width="400" height="300" alt="" loading="lazy" class="img-fallback h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" /></span>
+              <span class="block px-4 py-3 font-display text-[15px] font-semibold text-navy" data-i18n="gal2">{t('gal2')}</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="gal-item group block w-full overflow-hidden rounded-2xl bg-white text-left shadow-card transition hover:-translate-y-0.5 hover:shadow-lift" data-index="2">
+              <span class="block aspect-[4/3] overflow-hidden bg-cream-200"><img src={withBase('/illustrations/fig-3.svg')} width="400" height="300" alt="" loading="lazy" class="img-fallback h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" /></span>
+              <span class="block px-4 py-3 font-display text-[15px] font-semibold text-navy" data-i18n="gal3">{t('gal3')}</span>
+            </button>
+          </li>
+      </ul>
+      <div class="mt-10 grid gap-5 lg:grid-cols-3 lg:items-start">
+          <article class="card flex flex-col border-t-4 border-teal p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="chip bg-paper text-ink-soft">{t('tagHalf')}</span>
+            </div>
+            <h4 class="mt-4 font-display text-[1.35rem] font-semibold leading-snug text-navy" data-i18n="t1">{t('t1')}</h4>
+            <p class="mt-2 font-mono text-[11.5px] leading-relaxed text-terra-700">{t('t1Meta')}</p>
+            <p class="mt-4 font-display text-[2.4rem] font-bold leading-none text-navy" data-price="half-day"><Fragment set:html={priceHTML(lang, 'half-day')} /></p>
+            <p class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">{t('t1D')}</p>
+            <dl class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('dur')}</dt><dd class="mt-0.5 font-display font-semibold text-navy">{t('t1Dur')}</dd></div>
+              <div class="rounded-xl bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('grp')}</dt><dd class="mt-0.5 font-display font-semibold text-navy">1–10</dd></div>
+            </dl>
+            <details class="tour-details mt-4 rounded-xl bg-paper">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-navy">
+                <span>{t('detailsToggle')}</span><span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white transition-transform duration-300"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
+              </summary>
+              <dl class="details-body space-y-3 px-4 pb-4 text-sm">
+                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lInc')}</dt><dd class="mt-0.5 text-ink">{t('t1Inc')}</dd></div>
+                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lPace')}</dt><dd class="mt-0.5 text-ink">{t('t1Pace')}</dd></div>
+                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lMeet')}</dt><dd class="mt-0.5 text-ink">{t('t1Meet')}</dd></div>
+                <div class="flex gap-2 rounded-lg bg-white p-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal text-white"><svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><dd class="text-ink-soft"><strong class="font-semibold text-navy">{t('lCancel')}</strong> — {t('cancelText')}</dd></div>
+              </dl>
+            </details>
+            <button type="button" data-tour="half-day" class="book-tour btn btn-line-to mt-5 w-full">{t('bookThis')}<span aria-hidden="true">→</span></button>
+          </article>
+          <article class="card flex flex-col border-t-4 border-orange p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="chip bg-paper text-ink-soft">{t('tagFull')}</span><span class="chip bg-orange-soft text-terra-700">{t('popular')}</span>
+            </div>
+            <h4 class="mt-4 font-display text-[1.35rem] font-semibold leading-snug text-navy" data-i18n="t2">{t('t2')}</h4>
+            <p class="mt-2 font-mono text-[11.5px] leading-relaxed text-terra-700">{t('t2Meta')}</p>
+            <p class="mt-4 font-display text-[2.4rem] font-bold leading-none text-navy" data-price="full-day"><Fragment set:html={priceHTML(lang, 'full-day')} /></p>
+            <p class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">{t('t2D')}</p>
+            <dl class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('dur')}</dt><dd class="mt-0.5 font-display font-semibold text-navy">{t('t2Dur')}</dd></div>
+              <div class="rounded-xl bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('grp')}</dt><dd class="mt-0.5 font-display font-semibold text-navy">2–8</dd></div>
+            </dl>
+            <details class="tour-details mt-4 rounded-xl bg-paper">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-navy">
+                <span>{t('detailsToggle')}</span><span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white transition-transform duration-300"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
+              </summary>
+              <dl class="details-body space-y-3 px-4 pb-4 text-sm">
+                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lInc')}</dt><dd class="mt-0.5 text-ink">{t('t2Inc')}</dd></div>
+                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lPace')}</dt><dd class="mt-0.5 text-ink">{t('t2Pace')}</dd></div>
+                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lMeet')}</dt><dd class="mt-0.5 text-ink">{t('t2Meet')}</dd></div>
+                <div class="flex gap-2 rounded-lg bg-white p-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal text-white"><svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><dd class="text-ink-soft"><strong class="font-semibold text-navy">{t('lCancel')}</strong> — {t('cancelText')}</dd></div>
+              </dl>
+            </details>
+            <button type="button" data-tour="full-day" class="book-tour btn btn-to mt-5 w-full">{t('bookThis')}<span aria-hidden="true">→</span></button>
+          </article>
+          <article class="card flex flex-col border-t-4 border-sun p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-3">
+              <span class="chip bg-paper text-ink-soft">{t('tagBespoke')}</span>
+            </div>
+            <h4 class="mt-4 font-display text-[1.35rem] font-semibold leading-snug text-navy" data-i18n="t3">{t('t3')}</h4>
+            <p class="mt-2 font-mono text-[11.5px] leading-relaxed text-terra-700">{t('t3Meta')}</p>
+            <p class="mt-4 font-display text-[2.4rem] font-bold leading-none text-navy" data-price="custom"><Fragment set:html={priceHTML(lang, 'custom')} /></p>
+            <p class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">{t('t3D')}</p>
+            <dl class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('dur')}</dt><dd class="mt-0.5 font-display font-semibold text-navy">{t('t3Dur')}</dd></div>
+              <div class="rounded-xl bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('grp')}</dt><dd class="mt-0.5 font-display font-semibold text-navy">1–6</dd></div>
+            </dl>
+            <details class="tour-details mt-4 rounded-xl bg-paper">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-navy">
+                <span>{t('detailsToggle')}</span><span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white transition-transform duration-300"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
+              </summary>
+              <dl class="details-body space-y-3 px-4 pb-4 text-sm">
+                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lInc')}</dt><dd class="mt-0.5 text-ink">{t('t3Inc')}</dd></div>
+                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lPace')}</dt><dd class="mt-0.5 text-ink">{t('t3Pace')}</dd></div>
+                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lMeet')}</dt><dd class="mt-0.5 text-ink">{t('t3Meet')}</dd></div>
+                <div class="flex gap-2 rounded-lg bg-white p-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal text-white"><svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><dd class="text-ink-soft"><strong class="font-semibold text-navy">{t('lCancel')}</strong> — {t('cancelText')}</dd></div>
+              </dl>
+            </details>
+            <button type="button" data-tour="custom" class="book-tour btn btn-line-to mt-5 w-full">{t('planThis')}<span aria-hidden="true">→</span></button>
+          </article>
+      </div>
+    </div>
+  </div>
+</section>

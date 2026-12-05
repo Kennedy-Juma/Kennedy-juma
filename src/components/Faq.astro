@@ -1,0 +1,27 @@
+---
+import { useT } from '../i18n/utils.js';
+const { lang } = Astro.props;
+const t = useT(lang);
+const qs = [1, 2, 3, 4, 5, 6];
+const faqLd = {
+  '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
+  mainEntity: qs.map((n) => ({ '@type': 'Question', name: t(`q${n}`), acceptedAnswer: { '@type': 'Answer', text: t(`a${n}`) } })),
+};
+---
+<section id="faq" class="py-20 lg:py-28">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
+    <h2 class="h2"><span class="block">{t('navFaq')}</span><span class="block">{t('faqSub')}</span></h2>
+    <div class="grid gap-3">
+      {qs.map((n) => (
+        <details class="card group overflow-hidden">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-display text-[17px] font-semibold text-navy">
+            <span>{t(`q${n}`)}</span>
+            <span class="faq-plus grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime-soft transition-transform duration-300"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <p class="details-body px-6 pb-6 text-[15px] leading-relaxed text-ink-soft">{t(`a${n}`)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+</section>

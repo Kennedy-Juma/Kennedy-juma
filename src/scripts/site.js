@@ -295,7 +295,7 @@ const boot = () => {
 
   function showStatus(msg) {
     status.textContent = msg;
-    status.className = 'mt-5 border-l-2 border-terra bg-terra-50 px-4 py-3 text-sm font-medium text-terra-700 panel-enter';
+    status.className = 'mt-5 rounded-xl bg-terra-50 px-4 py-3 text-sm font-medium text-terra-700 panel-enter';
   }
 
   function validate() {
@@ -342,7 +342,7 @@ const boot = () => {
     $('#confirm-title').textContent = t('cfTitle', { client });
     $('#confirm-text').textContent = t(isTour ? 'cfTextTo' : 'cfTextTr', { clientEmail: d.email });
     const icon = $('#confirm-icon');
-    icon.className = 'grid h-12 w-12 shrink-0 place-items-center border ' + (isTour ? 'border-terra/40 text-terra' : 'border-slate/40 text-slate');
+    icon.className = 'grid h-12 w-12 shrink-0 place-items-center rounded-full border ' + (isTour ? 'border-terra/40 text-terra' : 'border-slate/40 text-slate');
 
     const rows = [[t('cfService'), t(isTour ? 'tabTours' : 'tabTranslation')], [t('lName'), d.name], [t('lEmail'), d.email]];
     if (isTour) {
@@ -369,7 +369,7 @@ const boot = () => {
     list.replaceChildren(...rows.map(([k, v]) => {
       const row = document.createElement('div');
       row.className = 'grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4';
-      const dt = document.createElement('dt'); dt.className = 'font-mono text-[11px] uppercase tracking-[.12em] text-ink-soft sm:pt-0.5'; dt.textContent = k;
+      const dt = document.createElement('dt'); dt.className = 'text-[13px] font-semibold text-ink-soft sm:pt-0.5'; dt.textContent = k;
       const dd = document.createElement('dd'); dd.className = 'break-words font-medium text-ink'; dd.textContent = v;
       row.append(dt, dd);
       return row;

@@ -1,9 +1,12 @@
 ---
 import Header from './Header.astro';
 import Hero from './Hero.astro';
+import Why from './Why.astro';
 import Services from './Services.astro';
+import How from './How.astro';
 import About from './About.astro';
 import Testimonials from './Testimonials.astro';
+import Faq from './Faq.astro';
 import Contact from './Contact.astro';
 import InquiryModal from './InquiryModal.astro';
 import Lightbox from './Lightbox.astro';
@@ -13,9 +16,12 @@ const { lang } = Astro.props;
 <Header lang={lang} />
 <main id="main">
   <Hero lang={lang} />
+  <Why lang={lang} />
+  <How lang={lang} />
   <Services lang={lang} />
   <About lang={lang} />
   <Testimonials lang={lang} />
+  <Faq lang={lang} />
   <Contact lang={lang} />
 </main>
 <InquiryModal lang={lang} />

@@ -4,7 +4,8 @@ export const SITE = {
     name: 'Kennedy Juma',
     firstName: 'Kennedy',
     email: 'hello@kennedyjuma.com',
-    phone: '+33 4 00 00 00 00',            // shown as written; the tel: link strips spaces
+    phone: '+33 4 00 00 00 00',
+    whatsapp: '33400000000',              // international number, digits only (no +), for wa.me links            // shown as written; the tel: link strips spaces
     currency: 'EUR',
 
     translation: {

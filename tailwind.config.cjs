@@ -3,18 +3,31 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        paper: { DEFAULT: '#F7F4EE', band: '#EFECE4', ivory: '#FCFBF8' },
-        cream: { DEFAULT: '#EFECE4', 100: '#E8E3D8', 200: '#DCD5C6' },
-        ink:   { DEFAULT: '#18181B', soft: '#57534E', mute: '#6B6560' },
-        // Guided Tours — Bordeaux / oxblood
-        terra: { 50: '#F5EBE6', 100: '#E9D3CA', DEFAULT: '#7C2D12', 600: '#7C2D12', 700: '#5C210D' },
-        // Translation — Prussian / ink blue
-        slate: { 50: '#E8EDF3', 100: '#D2DCE7', DEFAULT: '#1E3A5F', 700: '#16304F', 800: '#10243C' },
+        // Surfaces
+        paper: { DEFAULT: '#FBF8F1', band: '#F3EEE2', ivory: '#FFFFFF' },
+        cream: { DEFAULT: '#F3EEE2', 100: '#EDE6D6', 200: '#E2D9C5' },
+        // Text
+        ink:   { DEFAULT: '#2E2C28', soft: '#57534B', mute: '#6E6A61' },
+        navy:  { DEFAULT: '#212B45', 700: '#1B2338', 800: '#161D30' },
+        // Brand accents
+        lime:  { DEFAULT: '#AACB3E', deep: '#8FB52E', soft: '#EEF4D6' },
+        teal:  { DEFAULT: '#38B7A6', soft: '#E1F4F1' },
+        orange:{ DEFAULT: '#EF7D4C', soft: '#FDEBE2' },
+        sun:   { DEFAULT: '#F4BF5C', soft: '#FDF2DC' },
+        wa:    { DEFAULT: '#25D366' },
+        // Service colours used by the script: Translation = navy, Tours = deep orange
+        slate: { 50: '#E9ECF3', 100: '#D5DAE6', DEFAULT: '#212B45', 700: '#1B2338', 800: '#161D30' },
+        terra: { 50: '#FDEBE2', 100: '#FAD5C3', DEFAULT: '#C75A2C', 600: '#B4501F', 700: '#8F3F18' },
       },
       fontFamily: {
-        serif: ['Newsreader', '"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['Fredoka', 'ui-rounded', 'system-ui', 'sans-serif'],
+        serif: ['Fredoka', 'ui-rounded', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(33,43,69,.05), 0 10px 30px -14px rgba(33,43,69,.22)',
+        lift: '0 2px 4px rgba(33,43,69,.06), 0 22px 44px -18px rgba(33,43,69,.32)',
       },
     },
   },

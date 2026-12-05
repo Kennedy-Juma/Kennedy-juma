@@ -1,5 +1,7 @@
 # Kennedy Juma — Translation & Guided Tours (Astro)
 
+Design: lime / cream / navy palette with teal, orange and yellow accents. Fredoka headings, Inter body text, IBM Plex Mono labels. Sections: hero, Why work with me, How it works, Services (translation + tours), About, Testimonials, FAQ (with FAQPage structured data), Contact, and a "Still deciding?" block with Email and WhatsApp buttons.
+
 Bilingual, SEO-ready static site. English is served at `/` and French at `/fr/`, and every page is pre-rendered in its own language.
 
 ## Quick start
@@ -16,7 +18,7 @@ npm run preview   # serve the production build
 | What | Where |
 |---|---|
 | **Your domain**, used by canonical links, hreflang, the sitemap, social cards and structured data. On GitHub Pages it's set automatically. | `astro.config.mjs` → `SITE_URL` (or the workflow's `SITE_URL`) |
-| Name, email, phone, currency, per-word rates, minimum fee, tour prices | `src/config.js` |
+| Name, email, phone, **WhatsApp number**, currency, per-word rates, minimum fee, tour prices | `src/config.js` |
 | Form endpoint: put your Formspree ID here and set `demoMode: false` | `src/config.js` → `form` |
 | All text, English and French, including the SEO titles and descriptions (`metaTitle`, `metaDesc`, `h1Seo`) | `src/i18n/ui.js` |
 | Portrait photo | `src/assets/kennedy-juma.jpg` (resized and converted to WebP automatically) |

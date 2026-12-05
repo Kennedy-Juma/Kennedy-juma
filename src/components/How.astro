@@ -1,0 +1,20 @@
+---
+import { useT } from '../i18n/utils.js';
+const { lang } = Astro.props;
+const t = useT(lang);
+const steps = [[1, 'bg-teal'], [2, 'bg-orange'], [3, 'bg-sun']];
+---
+<section id="how" class="pb-20 lg:pb-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <h2 class="h2"><span class="block">{t('howTitle')}</span><span class="block">{t('howSub')}</span></h2>
+    <ol class="mt-10 grid gap-5 md:grid-cols-3">
+      {steps.map(([n, colour]) => (
+        <li class="card p-7">
+          <span class={`grid h-10 w-10 place-items-center rounded-full font-display text-lg font-bold text-navy ${colour}`}>{n}</span>
+          <h3 class="mt-5 font-display text-lg font-semibold text-navy">{t(`step${n}T`)}</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-ink-soft">{t(`step${n}D`)}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
