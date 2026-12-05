@@ -182,6 +182,8 @@ const boot = () => {
     submitBtn.classList.toggle('hover:bg-slate-800', !isTour);
     submitBtn.classList.toggle('bg-terra-600', isTour);
     submitBtn.classList.toggle('hover:bg-terra-700', isTour);
+  submitBtn.classList.toggle('text-ink', isTour);
+  submitBtn.classList.toggle('text-paper-ivory', !isTour);
     status.classList.add('hidden');
     updateSubmitLabel();
     updateModalHead();
@@ -295,7 +297,7 @@ const boot = () => {
 
   function showStatus(msg) {
     status.textContent = msg;
-    status.className = 'mt-5 rounded-xl bg-terra-50 px-4 py-3 text-sm font-medium text-terra-700 panel-enter';
+    status.className = 'mt-5 rounded-[3px] bg-terra-50 px-4 py-3 text-sm font-medium text-terra panel-enter';
   }
 
   function validate() {

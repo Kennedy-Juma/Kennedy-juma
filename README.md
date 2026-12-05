@@ -1,6 +1,6 @@
 # Kennedy Juma — Translation & Guided Tours (Astro)
 
-Design: editorial paper-and-ink theme (paper `#F7F4EE`, stone `#EFECE4`, ink `#18181B`), with Prussian blue `#1E3A5F` for Translation and oxblood `#7C2D12` for Tours. Newsreader headings, Plus Jakarta Sans body text, JetBrains Mono labels; square corners and hairline borders. Sections: hero, Why work with me, How it works, Services (translation + tours), About, Testimonials, FAQ (with FAQPage structured data), Contact, and a "Still deciding?" block with Email and WhatsApp buttons.
+Design: editorial paper-and-ink base (paper `#F7F4EE`, ink `#18181B`) with the **Riviera** palette — Mediterranean blue `#0F3D5E` (hero, Translation), saffron `#E8A33D` (Tours, key buttons; deep saffron `#9A5B0C` for text) and sea glass `#CFE3DE` (contact band, highlights). Newsreader headings, Plus Jakarta Sans body text, JetBrains Mono labels; square corners and hairline borders. Sections: hero, Why work with me, How it works, Services (translation + tours), About, Testimonials, FAQ (with FAQPage structured data), Contact, and a "Still deciding?" block with Email and WhatsApp buttons.
 
 Bilingual, SEO-ready static site. English is served at `/` and French at `/fr/`, and every page is pre-rendered in its own language.
 

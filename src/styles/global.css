@@ -4,11 +4,11 @@
 @layer components {
   .btn { @apply inline-flex items-center justify-center gap-2.5 rounded-[3px] px-5 py-3 text-sm font-semibold tracking-[.01em] transition-colors duration-200; }
   .btn-tr { @apply bg-slate text-paper-ivory hover:bg-slate-800; }
-  .btn-to { @apply bg-terra text-paper-ivory hover:bg-terra-700; }
+  .btn-to { @apply bg-terra-600 text-ink hover:bg-terra-700; }
   .btn-sun { @apply bg-ink text-paper-ivory hover:bg-navy-700; }
   .btn-wa { @apply border border-paper-ivory/50 text-paper-ivory hover:bg-paper-ivory hover:text-ink; }
   .btn-line { @apply border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-paper-ivory; }
-  .btn-line-to { @apply border border-terra/50 text-terra hover:border-terra hover:bg-terra hover:text-paper-ivory; }
+  .btn-line-to { @apply border border-terra/50 text-terra hover:border-terra-600 hover:bg-terra-600 hover:text-ink; }
   .link-u { @apply underline decoration-1 underline-offset-[5px] transition-colors; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
   .link-u:hover { text-decoration-color: currentColor; }
   .nav-link { @apply transition-colors hover:text-navy; }
@@ -35,12 +35,12 @@
 /* ---- Site-wide rules ---- */
     html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
     body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-    ::selection { background: #D2DCE7; color: #18181B; }
+    ::selection { background: #CFE3DE; color: #18181B; }
     .fade-swap { transition: opacity .18s ease; }
     .fade-swap.is-swapping { opacity: 0; }
     .panel-enter { animation: panelIn .35s ease both; }
     @keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    :focus-visible { outline: 1.5px solid #1E3A5F; outline-offset: 3px; }
+    :focus-visible { outline: 1.5px solid #0F3D5E; outline-offset: 3px; }
     details[open] > .details-body { animation: panelIn .3s ease both; }
     details > summary::-webkit-details-marker { display: none; }
     details[open] .acc-plus-v { transform: scaleY(0); }

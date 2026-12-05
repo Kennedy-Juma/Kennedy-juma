@@ -9,14 +9,14 @@ module.exports = {
         ink:   { DEFAULT: '#18181B', soft: '#57534E', mute: '#6B6560' },
         navy:  { DEFAULT: '#18181B', 700: '#27272A', 800: '#09090B' },   // headings & dark surfaces = ink
         // Layout accents, remapped to the original palette
-        lime:  { DEFAULT: '#EFECE4', deep: '#7C2D12', soft: '#E8E3D8' },  // hero / contact bands = stone
-        teal:  { DEFAULT: '#1E3A5F', soft: '#E8EDF3' },                   // Prussian blue
-        orange:{ DEFAULT: '#7C2D12', soft: '#F5EBE6' },                   // oxblood
-        sun:   { DEFAULT: '#DCD5C6', soft: '#EFECE4' },                   // sand
+        lime:  { DEFAULT: '#CFE3DE', deep: '#0F3D5E', soft: '#E3EFEC' },  // sea glass: contact band, badges, soft highlights
+        teal:  { DEFAULT: '#0F3D5E', soft: '#E6EEF3' },                   // Riviera blue
+        orange:{ DEFAULT: '#E8A33D', soft: '#FBF0DC' },                   // saffron
+        sun:   { DEFAULT: '#CFE3DE', soft: '#E3EFEC' },                   // sea glass
         wa:    { DEFAULT: '#18181B' },
-        // Service colours: Translation = Prussian blue, Tours = oxblood
-        slate: { 50: '#E8EDF3', 100: '#D2DCE7', DEFAULT: '#1E3A5F', 700: '#16304F', 800: '#10243C' },
-        terra: { 50: '#F5EBE6', 100: '#E9D3CA', DEFAULT: '#7C2D12', 600: '#7C2D12', 700: '#5C210D' },
+        // Riviera palette: Translation = Mediterranean blue, Tours = saffron
+        slate: { 50: '#E6EEF3', 100: '#CCDCE7', DEFAULT: '#0F3D5E', 700: '#0C3350', 800: '#0A2C45' },
+        terra: { 50: '#FBF0DC', 100: '#F6DDB0', DEFAULT: '#9A5B0C', 600: '#E8A33D', 700: '#D4902B' }, // DEFAULT = deep saffron for text; 600/700 = saffron fills
       },
       fontFamily: {
         display: ['Newsreader', 'Georgia', 'serif'],
