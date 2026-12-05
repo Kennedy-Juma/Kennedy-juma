@@ -109,7 +109,7 @@ const boot = () => {
       lbImg = document.createElement('img');
       lbImg.id = 'lb-img';
       lbImg.alt = '';
-      lbImg.className = 'h-full w-full object-cover';
+      lbImg.className = 'h-full w-full object-contain';
       lbImg.hidden = true;
       lbImg.addEventListener('load', () => { lbImg && (lbImg.hidden = false); });
       lbImg.addEventListener('error', () => { lbImg && (lbImg.hidden = true); });
@@ -122,7 +122,7 @@ const boot = () => {
     const item = galItems[lbIndex];
     const thumb = $('img', item);
     const cap = $('[data-i18n]', item).textContent;
-    const src = thumb.getAttribute('src');
+    const src = thumb.dataset.full || thumb.getAttribute('src');
     if (lbImg.getAttribute('src') !== src) { lbImg.hidden = true; lbImg.src = src; }
     lbImg.alt = cap;
     $('#lb-cap').textContent = cap;
@@ -155,7 +155,6 @@ const boot = () => {
   const toFields = $('#fields-tour');
   const submitBtn = $('#submit-btn');
   const status = $('#form-status');
-  const docEl = $('#f-doctype');
   const guests = $('#f-guests');
   let lastSubmission = null;
 
@@ -282,7 +281,6 @@ const boot = () => {
     const base = { mode, name: $('#f-name').value.trim(), email: $('#f-email').value.trim() };
     if (mode === 'translation') {
       return { ...base,
-        docKey: optKey(docEl, docEl.value),
         notes: $('#f-trnotes').value.trim(),
       };
     }
@@ -315,7 +313,6 @@ const boot = () => {
       if (d.interests) rows.push([t('lInterests'), d.interests]);
     } else {
       if (d.notes) rows.push([t('lDescribe'), d.notes]);
-      rows.push([t('lDocType'), t(d.docKey)]);
     }
 
     const list = $('#confirm-list');

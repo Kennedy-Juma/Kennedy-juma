@@ -3,6 +3,7 @@ import { useT } from '../i18n/utils.js';
 import { SITE } from '../config.js';
 const { lang } = Astro.props;
 const t = useT(lang);
+import { PHOTOS } from '../data/photos.js';
 const wa = `https://wa.me/${SITE.whatsapp}`;
 const links = [['#home', 'navHome'], ['#why', 'navWhy'], ['#services', 'navServices'], ['#about', 'navAbout'], ['#testimonials', 'navTestimonials'], ['#faq', 'navFaq']];
 ---
@@ -29,7 +30,14 @@ const links = [['#home', 'navHome'], ['#why', 'navWhy'], ['#services', 'navServi
         <li><a href="#contact" data-intent="translation" class="intent-link nav-link text-ink">{t('navQuote')}</a></li>
       </ul>
     </div>
-    <p class="py-8 text-sm text-ink-soft">© <span id="year">{new Date().getFullYear()}</span> {SITE.name}. {t('rights')}</p>
+    <p class="pt-8 text-[12px] leading-relaxed text-ink-mute">
+      <span class="font-semibold text-ink-soft">{t('photoCredits')}</span>{' '}
+      {PHOTOS.map((ph, i) => (
+        <span>{t(ph.cap)} — <a href={ph.page} target="_blank" rel="noopener" class="underline decoration-ink/30 underline-offset-2 hover:text-ink">{ph.author}</a>, <a href={ph.licenseUrl} target="_blank" rel="noopener license" class="underline decoration-ink/30 underline-offset-2 hover:text-ink">{ph.license}</a>{i < PHOTOS.length - 1 ? ' · ' : '. '}</span>
+      ))}
+      {t('photoNote')}
+    </p>
+    <p class="pb-8 pt-3 text-sm text-ink-soft">© <span id="year">{new Date().getFullYear()}</span> {SITE.name}. {t('rights')}</p>
   </div>
 </footer>
 

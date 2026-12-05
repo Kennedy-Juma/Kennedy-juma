@@ -26,6 +26,10 @@ const offers = [
       price: SITE.translation.rates.default[0], unitText: lang === 'fr' ? 'mot' : 'word',
     },
   },
+  {
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: t('docInt'), serviceType: 'Conference interpreting (French–English)', description: t('docIntD') },
+  },
   ...['half-day', 'full-day', 'custom'].map((key, i) => ({
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name: t(`t${i + 1}`), serviceType: 'French-speaking guided tour', description: t(`t${i + 1}D`) },

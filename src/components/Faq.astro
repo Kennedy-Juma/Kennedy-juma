@@ -2,7 +2,7 @@
 import { useT } from '../i18n/utils.js';
 const { lang } = Astro.props;
 const t = useT(lang);
-const qs = [1, 2, 3, 4, 5, 6];
+const qs = [1, 7, 2, 3, 4, 5, 6];
 const faqLd = {
   '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang,
   mainEntity: qs.map((n) => ({ '@type': 'Question', name: t(`q${n}`), acceptedAnswer: { '@type': 'Answer', text: t(`a${n}`) } })),

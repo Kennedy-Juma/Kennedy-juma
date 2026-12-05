@@ -37,17 +37,6 @@ const t = useT(lang);
               <textarea id="f-trnotes" name="description" rows="5" required minlength="10" class="field resize-y" placeholder={t('phDescribe')} aria-describedby="desc-hint"></textarea>
               <p id="desc-hint" class="mt-1.5 text-[12.5px] text-ink-soft">{t('descHint')}</p>
             </div>
-            <div class="sm:col-span-2">
-              <label for="f-doctype" class="mb-1.5 block text-[13.5px] font-semibold text-ink"><span data-i18n="lDocType">{t('lDocType')}</span> <span class="text-terra" aria-hidden="true">*</span></label>
-              <select id="f-doctype" name="docType" required class="field">
-                <option value="" data-i18n="optChoose">{t('optChoose')}</option>
-                <option value="business" data-i18n="docBiz">{t('docBiz')}</option>
-                <option value="tourism" data-i18n="docTour">{t('docTour')}</option>
-                <option value="editorial" data-i18n="docEd">{t('docEd')}</option>
-                <option value="academic" data-i18n="docAc">{t('docAc')}</option>
-                <option value="other" data-i18n="optOther">{t('optOther')}</option>
-              </select>
-            </div>
           </fieldset>
 
           <fieldset id="fields-tour" class="mode-fields mt-5 grid gap-5 sm:grid-cols-2" aria-label={t('ariaToFields')} hidden disabled>
