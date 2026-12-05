@@ -155,7 +155,6 @@ const boot = () => {
   const toFields = $('#fields-tour');
   const submitBtn = $('#submit-btn');
   const status = $('#form-status');
-  const fileInput = $('#f-file');
   const wordsEl = $('#f-words');
   const docEl = $('#f-doctype');
   const guests = $('#f-guests');
@@ -246,14 +245,6 @@ const boot = () => {
     guests.value = Math.min(20, Math.max(1, (parseInt(guests.value, 10) || 1) + Number(b.dataset.step)));
   }));
 
-  // File input feedback
-  fileInput.addEventListener('change', () => {
-    const f = fileInput.files[0];
-    const label = $('#file-name');
-    if (!f) { label.textContent = t('fileHint'); return; }
-    if (f.size > C.form.maxFileMB * 1024 * 1024) { fileInput.value = ''; label.textContent = t('fileTooBig'); return; }
-    label.textContent = f.name;
-  });
 
   /* ---- Live price estimator ---- */
   function estimateFor(words, docType) {
@@ -325,7 +316,6 @@ const boot = () => {
         docKey: optKey(docEl, docEl.value), docType: docEl.value,
         words: parseInt(wordsEl.value, 10) || null,
         deadline: $('#f-deadline').value,
-        file: fileInput.files[0] ? fileInput.files[0].name : '',
         notes: $('#f-trnotes').value.trim(),
       };
     }
@@ -357,6 +347,7 @@ const boot = () => {
       rows.push([t('lLang'), t(d.langKey)]);
       if (d.interests) rows.push([t('lInterests'), d.interests]);
     } else {
+      if (d.notes) rows.push([t('lDescribe'), d.notes]);
       rows.push([t('lDocType'), t(d.docKey)]);
       if (d.words) {
         rows.push([t('lWords'), t('cfWords', { n: new Intl.NumberFormat(locale()).format(d.words) })]);
@@ -364,8 +355,6 @@ const boot = () => {
         rows.push([t('cfEstimate'), `${est.price} · ${est.time}`]);
       }
       rows.push([t('lDeadline'), fmtDate(d.deadline)]);
-      if (d.file) rows.push([t('cfFile'), d.file]);
-      if (d.notes) rows.push([t('lNotes'), d.notes]);
     }
 
     const list = $('#confirm-list');
@@ -384,7 +373,6 @@ const boot = () => {
     form.reset();
     $$('.is-invalid', form).forEach(el => { el.classList.remove('is-invalid'); el.removeAttribute('aria-invalid'); });
     setMode(mode);
-    $('#file-name').textContent = t('fileHint');
     updateEstimate();
     confirmCard.hidden = true;
     form.hidden = false;

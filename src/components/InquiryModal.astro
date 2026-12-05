@@ -22,7 +22,7 @@ const t = useT(lang);
       </div>
       <div id="fm-body" class="flex-1 overflow-y-auto overscroll-contain px-6 py-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-8">
         <!-- Production: replace YOUR_FORM_ID (or set SITE_CONFIG.form.endpoint) and set SITE_CONFIG.form.demoMode = false -->
-        <form id="inquiry-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" enctype="multipart/form-data" novalidate>
+        <form id="inquiry-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
           <input type="hidden" name="intent" id="f-intent" value="translation" />
 
@@ -32,6 +32,11 @@ const t = useT(lang);
           </div>
 
           <fieldset id="fields-translation" class="mode-fields mt-5 grid gap-5 sm:grid-cols-2" aria-label={t('ariaTrFields')}>
+            <div class="sm:col-span-2">
+              <label for="f-trnotes" class="mb-1.5 block text-[13.5px] font-semibold text-ink"><span data-i18n="lDescribe">{t('lDescribe')}</span> <span class="text-terra" aria-hidden="true">*</span></label>
+              <textarea id="f-trnotes" name="description" rows="5" required minlength="10" class="field resize-y" placeholder={t('phDescribe')} aria-describedby="desc-hint"></textarea>
+              <p id="desc-hint" class="mt-1.5 text-[12.5px] text-ink-soft">{t('descHint')}</p>
+            </div>
             <div>
               <label for="f-doctype" class="mb-1.5 block text-[13.5px] font-semibold text-ink"><span data-i18n="lDocType">{t('lDocType')}</span> <span class="text-terra" aria-hidden="true">*</span></label>
               <select id="f-doctype" name="docType" required class="field">
@@ -48,7 +53,7 @@ const t = useT(lang);
               <input id="f-words" name="wordCount" type="number" min="1" step="1" inputmode="numeric" placeholder={t('phWords')} class="field font-mono" aria-describedby="estimate" />
             </div>
 
-            <div id="estimate" class="overflow-hidden rounded-[4px] bg-navy text-paper-ivory sm:col-span-2" aria-live="polite">
+            <div id="estimate" class="overflow-hidden rounded-[4px] bg-slate text-paper-ivory sm:col-span-2" aria-live="polite">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-5 py-3 font-mono text-[11px] uppercase tracking-[.12em] text-paper-ivory/75">
                 <p data-i18n="estTitle">{t('estTitle')}</p>
                 <p><span id="est-rate" class="text-sun">€0.11 – €0.14</span> <span data-i18n="perWord">{t('perWord')}</span></p>
@@ -61,15 +66,6 @@ const t = useT(lang);
             </div>
 
             <div><label for="f-deadline" class="mb-1.5 block text-[13.5px] font-semibold text-ink"><span data-i18n="lDeadline">{t('lDeadline')}</span> <span class="text-terra" aria-hidden="true">*</span></label><input id="f-deadline" name="deadline" type="date" required class="field date-min" /></div>
-            <div>
-              <span class="mb-1.5 block text-[13.5px] font-semibold text-ink" id="file-label" data-i18n="lFile">{t('lFile')}</span>
-              <label for="f-file" class="flex h-[48px] cursor-pointer items-center gap-2.5 rounded-[3px] border border-dashed border-ink/25 bg-paper px-3.5 text-sm text-ink-soft transition hover:border-slate hover:text-slate">
-                <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="square" d="M12 16V4m0 0-4 4m4-4 4 4M4 20h16"/></svg>
-                <span id="file-name" class="truncate" data-i18n="fileHint">{t('fileHint')}</span>
-              </label>
-              <input id="f-file" name="file" type="file" accept=".pdf,.doc,.docx,.txt,.odt,.rtf,.pptx,.xlsx" class="sr-only" aria-labelledby="file-label" />
-            </div>
-            <div class="sm:col-span-2"><label for="f-trnotes" class="mb-1.5 block text-[13.5px] font-semibold text-ink" data-i18n="lNotes">{t('lNotes')}</label><textarea id="f-trnotes" name="translationNotes" rows="4" class="field resize-y" placeholder={t('phTrNotes')}></textarea></div>
           </fieldset>
 
           <fieldset id="fields-tour" class="mode-fields mt-5 grid gap-5 sm:grid-cols-2" aria-label={t('ariaToFields')} hidden disabled>
