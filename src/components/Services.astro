@@ -1,5 +1,5 @@
 ---
-import { useT, priceHTML, withBase } from '../i18n/utils.js';
+import { useT, withBase } from '../i18n/utils.js';
 import { PHOTOS } from '../data/photos.js';
 const { lang } = Astro.props;
 const t = useT(lang);
@@ -127,83 +127,6 @@ const t = useT(lang);
           </li>
         ))}
       </ul>
-      <div class="mt-10 grid gap-5 lg:grid-cols-3 lg:items-start">
-          <article class="card flex flex-col border-t-4 border-t-teal p-6 sm:p-7">
-            <div class="flex items-center justify-between gap-3">
-              <span class="chip bg-paper text-ink-soft">{t('tagHalf')}</span>
-            </div>
-            <h4 class="mt-4 font-display text-[1.35rem] font-medium leading-snug text-ink" data-i18n="t1">{t('t1')}</h4>
-            <p class="mt-2 font-mono text-[11.5px] leading-relaxed text-terra">{t('t1Meta')}</p>
-            <p class="mt-4 font-display text-[2.4rem] font-medium leading-none text-ink" data-price="half-day"><Fragment set:html={priceHTML(lang, 'half-day')} /></p>
-            <p class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">{t('t1D')}</p>
-            <dl class="mt-5 grid grid-cols-2 gap-3">
-              <div class="rounded-[3px] bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('dur')}</dt><dd class="mt-0.5 font-display font-medium text-ink">{t('t1Dur')}</dd></div>
-              <div class="rounded-[3px] bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('grp')}</dt><dd class="mt-0.5 font-display font-medium text-ink">1–10</dd></div>
-            </dl>
-            <details class="tour-details mt-4 rounded-[3px] bg-paper">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink">
-                <span>{t('detailsToggle')}</span><span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper-ivory transition-transform duration-300"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
-              </summary>
-              <dl class="details-body space-y-3 px-4 pb-4 text-sm">
-                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lInc')}</dt><dd class="mt-0.5 text-ink">{t('t1Inc')}</dd></div>
-                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lPace')}</dt><dd class="mt-0.5 text-ink">{t('t1Pace')}</dd></div>
-                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lMeet')}</dt><dd class="mt-0.5 text-ink">{t('t1Meet')}</dd></div>
-                <div class="flex gap-2 rounded-[3px] bg-paper-ivory p-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal text-paper-ivory"><svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><dd class="text-ink-soft"><strong class="font-semibold text-ink">{t('lCancel')}</strong> — {t('cancelText')}</dd></div>
-              </dl>
-            </details>
-            <button type="button" data-tour="half-day" class="book-tour btn btn-line-to mt-5 w-full">{t('bookThis')}<span aria-hidden="true">→</span></button>
-          </article>
-          <article class="card flex flex-col border-t-4 border-t-orange p-6 sm:p-7">
-            <div class="flex items-center justify-between gap-3">
-              <span class="chip bg-paper text-ink-soft">{t('tagFull')}</span><span class="chip bg-orange-soft text-terra">{t('popular')}</span>
-            </div>
-            <h4 class="mt-4 font-display text-[1.35rem] font-medium leading-snug text-ink" data-i18n="t2">{t('t2')}</h4>
-            <p class="mt-2 font-mono text-[11.5px] leading-relaxed text-terra">{t('t2Meta')}</p>
-            <p class="mt-4 font-display text-[2.4rem] font-medium leading-none text-ink" data-price="full-day"><Fragment set:html={priceHTML(lang, 'full-day')} /></p>
-            <p class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">{t('t2D')}</p>
-            <dl class="mt-5 grid grid-cols-2 gap-3">
-              <div class="rounded-[3px] bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('dur')}</dt><dd class="mt-0.5 font-display font-medium text-ink">{t('t2Dur')}</dd></div>
-              <div class="rounded-[3px] bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('grp')}</dt><dd class="mt-0.5 font-display font-medium text-ink">2–8</dd></div>
-            </dl>
-            <details class="tour-details mt-4 rounded-[3px] bg-paper">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink">
-                <span>{t('detailsToggle')}</span><span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper-ivory transition-transform duration-300"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
-              </summary>
-              <dl class="details-body space-y-3 px-4 pb-4 text-sm">
-                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lInc')}</dt><dd class="mt-0.5 text-ink">{t('t2Inc')}</dd></div>
-                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lPace')}</dt><dd class="mt-0.5 text-ink">{t('t2Pace')}</dd></div>
-                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lMeet')}</dt><dd class="mt-0.5 text-ink">{t('t2Meet')}</dd></div>
-                <div class="flex gap-2 rounded-[3px] bg-paper-ivory p-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal text-paper-ivory"><svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><dd class="text-ink-soft"><strong class="font-semibold text-ink">{t('lCancel')}</strong> — {t('cancelText')}</dd></div>
-              </dl>
-            </details>
-            <button type="button" data-tour="full-day" class="book-tour btn btn-to mt-5 w-full">{t('bookThis')}<span aria-hidden="true">→</span></button>
-          </article>
-          <article class="card flex flex-col border-t-4 border-t-sun p-6 sm:p-7">
-            <div class="flex items-center justify-between gap-3">
-              <span class="chip bg-paper text-ink-soft">{t('tagBespoke')}</span>
-            </div>
-            <h4 class="mt-4 font-display text-[1.35rem] font-medium leading-snug text-ink" data-i18n="t3">{t('t3')}</h4>
-            <p class="mt-2 font-mono text-[11.5px] leading-relaxed text-terra">{t('t3Meta')}</p>
-            <p class="mt-4 font-display text-[2.4rem] font-medium leading-none text-ink" data-price="custom"><Fragment set:html={priceHTML(lang, 'custom')} /></p>
-            <p class="mt-4 flex-1 text-[15px] leading-relaxed text-ink-soft">{t('t3D')}</p>
-            <dl class="mt-5 grid grid-cols-2 gap-3">
-              <div class="rounded-[3px] bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('dur')}</dt><dd class="mt-0.5 font-display font-medium text-ink">{t('t3Dur')}</dd></div>
-              <div class="rounded-[3px] bg-paper px-3 py-2.5"><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('grp')}</dt><dd class="mt-0.5 font-display font-medium text-ink">1–6</dd></div>
-            </dl>
-            <details class="tour-details mt-4 rounded-[3px] bg-paper">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink">
-                <span>{t('detailsToggle')}</span><span class="faq-plus grid h-6 w-6 shrink-0 place-items-center rounded-full bg-paper-ivory transition-transform duration-300"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
-              </summary>
-              <dl class="details-body space-y-3 px-4 pb-4 text-sm">
-                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lInc')}</dt><dd class="mt-0.5 text-ink">{t('t3Inc')}</dd></div>
-                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lPace')}</dt><dd class="mt-0.5 text-ink">{t('t3Pace')}</dd></div>
-                <div><dt class="font-mono text-[10.5px] uppercase tracking-[.1em] text-ink-mute">{t('lMeet')}</dt><dd class="mt-0.5 text-ink">{t('t3Meet')}</dd></div>
-                <div class="flex gap-2 rounded-[3px] bg-paper-ivory p-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal text-paper-ivory"><svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><dd class="text-ink-soft"><strong class="font-semibold text-ink">{t('lCancel')}</strong> — {t('cancelText')}</dd></div>
-              </dl>
-            </details>
-            <button type="button" data-tour="custom" class="book-tour btn btn-line-to mt-5 w-full">{t('planThis')}<span aria-hidden="true">→</span></button>
-          </article>
-      </div>
     </div>
   </div>
 </section>

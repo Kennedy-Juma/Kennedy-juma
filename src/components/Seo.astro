@@ -15,7 +15,7 @@ const photo = await getImage({ src: portrait, width: 800, format: 'jpg' });
 const other = lang === 'en' ? 'fr' : 'en';
 
 // Structured data for Google: who Kennedy is, what he offers, in which languages.
-// Prices come from src/config.js. No ratings or reviews are declared here on purpose:
+// Tour prices are not declared: the site shows none (tours are quoted on request). No ratings or reviews are declared here on purpose:
 // add them only once they are real and verifiable.
 const offers = [
   {
@@ -33,7 +33,6 @@ const offers = [
   ...['half-day', 'full-day', 'custom'].map((key, i) => ({
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name: t(`t${i + 1}`), serviceType: 'French-speaking guided tour', description: t(`t${i + 1}D`) },
-    ...(SITE.tours[key]?.price != null ? { price: SITE.tours[key].price, priceCurrency: SITE.currency } : {}),
   })),
 ];
 const jsonLd = {
