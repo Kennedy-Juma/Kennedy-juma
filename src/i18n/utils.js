@@ -33,5 +33,5 @@ export function priceHTML(lang, tourKey) {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const tour = SITE.tours[tourKey];
   if (!tour || tour.price == null) return esc(t('onReq'));
-  return `${esc(money(lang, tour.price))} <span class="ml-1 font-sans text-[15px] font-medium text-ink-soft">${esc(t('pp'))}</span>`;
+  return `${esc(money(lang, tour.price))} <span class="ml-1 font-sans text-[14px] font-normal text-ink-mute">${esc(t('pp'))}</span>`;
 }

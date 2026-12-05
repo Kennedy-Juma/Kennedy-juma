@@ -1,15 +1,15 @@
 ---
-import '@fontsource/fredoka/500.css';
-import '@fontsource/fredoka/600.css';
-import '@fontsource/fredoka/700.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
-import fredoka700 from '@fontsource/fredoka/files/fredoka-latin-700-normal.woff2?url';
-import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import newsreader400 from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
+import jakarta400 from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
 import Seo from '../components/Seo.astro';
 import { useT, withBase } from '../i18n/utils.js';
 import { i18n } from '../i18n/ui.js';
@@ -28,10 +28,10 @@ const siteData = JSON.stringify({ lang, config: SITE, strings }).replace(/</g, '
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <Seo lang={lang} title={title} description={description} path={path} noindex={noindex} />
-  <link rel="preload" href={fredoka700} as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={newsreader400} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={jakarta400} as="font" type="font/woff2" crossorigin />
   <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
-  <meta name="theme-color" content="#AACB3E" />
+  <meta name="theme-color" content="#F7F4EE" />
 </head>
 <body class="bg-paper font-sans text-[16px] leading-relaxed text-ink antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper-ivory" data-i18n="skip">{t('skip')}</a>

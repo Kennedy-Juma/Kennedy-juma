@@ -8,64 +8,64 @@ const t = useT(lang);
     <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
       <h2 class="h2"><span class="block">{t('testTitle')}</span><span class="block">{t('testEyebrow')}</span></h2>
       <div class="flex flex-wrap gap-2" role="group" aria-label={t('ariaFilter')}>
-        <button type="button" class="t-filter rounded-full border px-4 py-2 text-[14px] font-semibold transition" data-filter="all" aria-pressed="true">{t('fAll')}</button>
-        <button type="button" class="t-filter rounded-full border px-4 py-2 text-[14px] font-semibold transition" data-filter="translation" aria-pressed="false">{t('fTr')}</button>
-        <button type="button" class="t-filter rounded-full border px-4 py-2 text-[14px] font-semibold transition" data-filter="tour" aria-pressed="false">{t('fTo')}</button>
+        <button type="button" class="t-filter rounded-[3px] border px-4 py-2 text-[14px] font-semibold transition" data-filter="all" aria-pressed="true">{t('fAll')}</button>
+        <button type="button" class="t-filter rounded-[3px] border px-4 py-2 text-[14px] font-semibold transition" data-filter="translation" aria-pressed="false">{t('fTr')}</button>
+        <button type="button" class="t-filter rounded-[3px] border px-4 py-2 text-[14px] font-semibold transition" data-filter="tour" aria-pressed="false">{t('fTo')}</button>
       </div>
     </div>
     <div id="t-grid" class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3" aria-live="polite">
         <figure class="t-card card flex flex-col p-7" data-type="translation">
-          <div class="flex items-center justify-between"><span class="chip bg-slate-50 text-navy">{t('tagTr')}</span><span class="text-lime-deep"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C6.5 7 5 9.6 5 13v5h5v-5H7.5c0-2.2.9-3.6 2.8-4.4zM18.5 6c-3 1-4.5 3.6-4.5 7v5h5v-5h-2.5c0-2.2.9-3.6 2.8-4.4z" fill="currentColor" stroke="none"/></svg></span></div>
-          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-navy" data-orig="en">{t('tq1')}</blockquote>
+          <div class="flex items-center justify-between"><span class="chip bg-slate-50 text-ink">{t('tagTr')}</span><span class="text-lime-deep"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C6.5 7 5 9.6 5 13v5h5v-5H7.5c0-2.2.9-3.6 2.8-4.4zM18.5 6c-3 1-4.5 3.6-4.5 7v5h5v-5h-2.5c0-2.2.9-3.6 2.8-4.4z" fill="currentColor" stroke="none"/></svg></span></div>
+          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-ink" data-orig="en">{t('tq1')}</blockquote>
           {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[11px] text-ink-mute">{t('trFromEn')}</p>}
           <figcaption class="mt-6 flex items-center gap-3 border-t border-navy/10 pt-5 text-sm">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-semibold text-navy" aria-hidden="true">C</span>
-            <span><span class="block font-semibold text-navy">Claire Vasseur</span><span class="block text-ink-soft">{t('tq1Role')}</span></span>
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-medium text-ink" aria-hidden="true">C</span>
+            <span><span class="block font-semibold text-ink">Claire Vasseur</span><span class="block text-ink-soft">{t('tq1Role')}</span></span>
           </figcaption>
         </figure>
         <figure class="t-card card flex flex-col p-7" data-type="tour">
           <div class="flex items-center justify-between"><span class="chip bg-orange-soft text-terra-700">{t('tagTo')}</span><span class="text-lime-deep"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C6.5 7 5 9.6 5 13v5h5v-5H7.5c0-2.2.9-3.6 2.8-4.4zM18.5 6c-3 1-4.5 3.6-4.5 7v5h5v-5h-2.5c0-2.2.9-3.6 2.8-4.4z" fill="currentColor" stroke="none"/></svg></span></div>
-          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-navy" data-orig="en">{t('tq2')}</blockquote>
+          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-ink" data-orig="en">{t('tq2')}</blockquote>
           {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[11px] text-ink-mute">{t('trFromEn')}</p>}
           <figcaption class="mt-6 flex items-center gap-3 border-t border-navy/10 pt-5 text-sm">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-semibold text-navy" aria-hidden="true">D</span>
-            <span><span class="block font-semibold text-navy">{t('tq2Name')}</span><span class="block text-ink-soft">{t('tq2Role')}</span></span>
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-medium text-ink" aria-hidden="true">D</span>
+            <span><span class="block font-semibold text-ink">{t('tq2Name')}</span><span class="block text-ink-soft">{t('tq2Role')}</span></span>
           </figcaption>
         </figure>
         <figure class="t-card card flex flex-col p-7" data-type="translation">
-          <div class="flex items-center justify-between"><span class="chip bg-slate-50 text-navy">{t('tagTr')}</span><span class="text-lime-deep"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C6.5 7 5 9.6 5 13v5h5v-5H7.5c0-2.2.9-3.6 2.8-4.4zM18.5 6c-3 1-4.5 3.6-4.5 7v5h5v-5h-2.5c0-2.2.9-3.6 2.8-4.4z" fill="currentColor" stroke="none"/></svg></span></div>
-          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-navy" data-orig="en">{t('tq3')}</blockquote>
+          <div class="flex items-center justify-between"><span class="chip bg-slate-50 text-ink">{t('tagTr')}</span><span class="text-lime-deep"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C6.5 7 5 9.6 5 13v5h5v-5H7.5c0-2.2.9-3.6 2.8-4.4zM18.5 6c-3 1-4.5 3.6-4.5 7v5h5v-5h-2.5c0-2.2.9-3.6 2.8-4.4z" fill="currentColor" stroke="none"/></svg></span></div>
+          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-ink" data-orig="en">{t('tq3')}</blockquote>
           {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[11px] text-ink-mute">{t('trFromEn')}</p>}
           <figcaption class="mt-6 flex items-center gap-3 border-t border-navy/10 pt-5 text-sm">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-semibold text-navy" aria-hidden="true">D</span>
-            <span><span class="block font-semibold text-navy">Dr. Karim Benali</span><span class="block text-ink-soft">{t('tq3Role')}</span></span>
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-medium text-ink" aria-hidden="true">D</span>
+            <span><span class="block font-semibold text-ink">Dr. Karim Benali</span><span class="block text-ink-soft">{t('tq3Role')}</span></span>
           </figcaption>
         </figure>
         <figure class="t-card card flex flex-col p-7" data-type="tour">
           <div class="flex items-center justify-between"><span class="chip bg-orange-soft text-terra-700">{t('tagTo')}</span><span class="text-lime-deep"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C6.5 7 5 9.6 5 13v5h5v-5H7.5c0-2.2.9-3.6 2.8-4.4zM18.5 6c-3 1-4.5 3.6-4.5 7v5h5v-5h-2.5c0-2.2.9-3.6 2.8-4.4z" fill="currentColor" stroke="none"/></svg></span></div>
-          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-navy" data-orig="fr">{t('tq4')}</blockquote>
+          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-ink" data-orig="fr">{t('tq4')}</blockquote>
           {lang === 'en' && <p class="lang-en-only mt-3 font-mono text-[11px] text-ink-mute">{t('trFromFr')}</p>}
           <figcaption class="mt-6 flex items-center gap-3 border-t border-navy/10 pt-5 text-sm">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-semibold text-navy" aria-hidden="true">S</span>
-            <span><span class="block font-semibold text-navy">Sophie &amp; Marc</span><span class="block text-ink-soft">{t('tq4City')} · {t('t1')}</span></span>
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-medium text-ink" aria-hidden="true">S</span>
+            <span><span class="block font-semibold text-ink">Sophie &amp; Marc</span><span class="block text-ink-soft">{t('tq4City')} · {t('t1')}</span></span>
           </figcaption>
         </figure>
         <figure class="t-card card flex flex-col p-7" data-type="translation">
-          <div class="flex items-center justify-between"><span class="chip bg-slate-50 text-navy">{t('tagTr')}</span><span class="text-lime-deep"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C6.5 7 5 9.6 5 13v5h5v-5H7.5c0-2.2.9-3.6 2.8-4.4zM18.5 6c-3 1-4.5 3.6-4.5 7v5h5v-5h-2.5c0-2.2.9-3.6 2.8-4.4z" fill="currentColor" stroke="none"/></svg></span></div>
-          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-navy" data-orig="en">{t('tq5')}</blockquote>
+          <div class="flex items-center justify-between"><span class="chip bg-slate-50 text-ink">{t('tagTr')}</span><span class="text-lime-deep"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C6.5 7 5 9.6 5 13v5h5v-5H7.5c0-2.2.9-3.6 2.8-4.4zM18.5 6c-3 1-4.5 3.6-4.5 7v5h5v-5h-2.5c0-2.2.9-3.6 2.8-4.4z" fill="currentColor" stroke="none"/></svg></span></div>
+          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-ink" data-orig="en">{t('tq5')}</blockquote>
           {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[11px] text-ink-mute">{t('trFromEn')}</p>}
           <figcaption class="mt-6 flex items-center gap-3 border-t border-navy/10 pt-5 text-sm">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-semibold text-navy" aria-hidden="true">H</span>
-            <span><span class="block font-semibold text-navy">Hélène Roux</span><span class="block text-ink-soft">{t('tq5Role')}</span></span>
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-medium text-ink" aria-hidden="true">H</span>
+            <span><span class="block font-semibold text-ink">Hélène Roux</span><span class="block text-ink-soft">{t('tq5Role')}</span></span>
           </figcaption>
         </figure>
         <figure class="t-card card flex flex-col p-7" data-type="tour">
           <div class="flex items-center justify-between"><span class="chip bg-orange-soft text-terra-700">{t('tagTo')}</span><span class="text-lime-deep"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6C6.5 7 5 9.6 5 13v5h5v-5H7.5c0-2.2.9-3.6 2.8-4.4zM18.5 6c-3 1-4.5 3.6-4.5 7v5h5v-5h-2.5c0-2.2.9-3.6 2.8-4.4z" fill="currentColor" stroke="none"/></svg></span></div>
-          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-navy" data-orig="en">{t('tq6')}</blockquote>
+          <blockquote class="t-quote mt-4 flex-1 text-[16.5px] leading-relaxed text-ink" data-orig="en">{t('tq6')}</blockquote>
           {lang === 'fr' && <p class="lang-fr-only mt-3 font-mono text-[11px] text-ink-mute">{t('trFromEn')}</p>}
           <figcaption class="mt-6 flex items-center gap-3 border-t border-navy/10 pt-5 text-sm">
-            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-semibold text-navy" aria-hidden="true">R</span>
-            <span><span class="block font-semibold text-navy">Rachel T.</span><span class="block text-ink-soft">{t('tq6Role')}</span></span>
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-lime-soft font-display font-medium text-ink" aria-hidden="true">R</span>
+            <span><span class="block font-semibold text-ink">Rachel T.</span><span class="block text-ink-soft">{t('tq6Role')}</span></span>
           </figcaption>
         </figure>
     </div>
