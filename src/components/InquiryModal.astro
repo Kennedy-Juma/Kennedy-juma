@@ -37,7 +37,7 @@ const t = useT(lang);
               <textarea id="f-trnotes" name="description" rows="5" required minlength="10" class="field resize-y" placeholder={t('phDescribe')} aria-describedby="desc-hint"></textarea>
               <p id="desc-hint" class="mt-1.5 text-[12.5px] text-ink-soft">{t('descHint')}</p>
             </div>
-            <div>
+            <div class="sm:col-span-2">
               <label for="f-doctype" class="mb-1.5 block text-[13.5px] font-semibold text-ink"><span data-i18n="lDocType">{t('lDocType')}</span> <span class="text-terra" aria-hidden="true">*</span></label>
               <select id="f-doctype" name="docType" required class="field">
                 <option value="" data-i18n="optChoose">{t('optChoose')}</option>
@@ -48,24 +48,6 @@ const t = useT(lang);
                 <option value="other" data-i18n="optOther">{t('optOther')}</option>
               </select>
             </div>
-            <div>
-              <label for="f-words" class="mb-1.5 block text-[13.5px] font-semibold text-ink" data-i18n="lWords">{t('lWords')}</label>
-              <input id="f-words" name="wordCount" type="number" min="1" step="1" inputmode="numeric" placeholder={t('phWords')} class="field font-mono" aria-describedby="estimate" />
-            </div>
-
-            <div id="estimate" class="overflow-hidden rounded-[4px] bg-slate text-paper-ivory sm:col-span-2" aria-live="polite">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-5 py-3 font-mono text-[11px] uppercase tracking-[.12em] text-paper-ivory/75">
-                <p data-i18n="estTitle">{t('estTitle')}</p>
-                <p><span id="est-rate" class="text-sun">€0.11 – €0.14</span> <span data-i18n="perWord">{t('perWord')}</span></p>
-              </div>
-              <div class="grid grid-cols-2 divide-x divide-white/10">
-                <div class="px-5 py-4"><p class="font-mono text-[10px] uppercase tracking-[.12em] text-paper-ivory/70" data-i18n="estPrice">{t('estPrice')}</p><p id="est-price" class="mt-1.5 font-display text-[1.6rem] font-medium text-sun">—</p></div>
-                <div class="px-5 py-4"><p class="font-mono text-[10px] uppercase tracking-[.12em] text-paper-ivory/70" data-i18n="estTime">{t('estTime')}</p><p id="est-time" class="mt-1.5 font-display text-[1.6rem] font-medium text-sun">—</p></div>
-              </div>
-              <p id="est-note" class="border-t border-white/10 px-5 py-3 text-xs leading-relaxed text-paper-ivory/75" data-i18n="estHint">{t('estHint')}</p>
-            </div>
-
-            <div><label for="f-deadline" class="mb-1.5 block text-[13.5px] font-semibold text-ink"><span data-i18n="lDeadline">{t('lDeadline')}</span> <span class="text-terra" aria-hidden="true">*</span></label><input id="f-deadline" name="deadline" type="date" required class="field date-min" /></div>
           </fieldset>
 
           <fieldset id="fields-tour" class="mode-fields mt-5 grid gap-5 sm:grid-cols-2" aria-label={t('ariaToFields')} hidden disabled>

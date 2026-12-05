@@ -155,7 +155,6 @@ const boot = () => {
   const toFields = $('#fields-tour');
   const submitBtn = $('#submit-btn');
   const status = $('#form-status');
-  const wordsEl = $('#f-words');
   const docEl = $('#f-doctype');
   const guests = $('#f-guests');
   let lastSubmission = null;
@@ -246,36 +245,6 @@ const boot = () => {
   }));
 
 
-  /* ---- Live price estimator ---- */
-  function estimateFor(words, docType) {
-    const tr = C.translation;
-    const [lo, hi] = tr.rates[docType] || tr.rates.default;
-    if (!words || words < 1) return { lo, hi, price: null, time: null, notes: [] };
-    const pLo = Math.max(tr.minimumFee, words * lo), pHi = Math.max(tr.minimumFee, words * hi);
-    const price = Math.round(pLo) === Math.round(pHi) ? money(pLo) : `${money(pLo)} – ${money(pHi)}`;
-    let time;
-    if (words <= 500) time = `24 ${t('hours')}`;
-    else if (words <= tr.wordsPerDay) time = `48 ${t('hours')}`;
-    else time = `${Math.ceil(words / tr.wordsPerDay) + 1} ${t('days')}`;
-    const notes = [];
-    if (words * lo < tr.minimumFee) notes.push(t('estMin'));
-    if (words <= tr.expressMaxWords) notes.push(t('estExpress'));
-    if (words > 20000) notes.push(t('estLarge'));
-    return { lo, hi, price, time, notes };
-  }
-
-  function updateEstimate() {
-    const est = estimateFor(parseInt(wordsEl.value, 10), docEl.value);
-    $('#est-rate').textContent = `${money(est.lo, 2)} – ${money(est.hi, 2)}`;
-    const priceEl = $('#est-price'), timeEl = $('#est-time');
-    const prev = priceEl.textContent;
-    priceEl.textContent = est.price || '—';
-    timeEl.textContent = est.time || '—';
-    $('#est-note').textContent = est.price ? (est.notes.join(' ') || t('estHint')) : t('estHint');
-    if (est.price && prev !== priceEl.textContent) [priceEl, timeEl].forEach(replay);
-  }
-  wordsEl.addEventListener('input', updateEstimate);
-  docEl.addEventListener('change', updateEstimate);
 
   /* ---- Validation helpers ---- */
   const clearInvalid = (e) => {
@@ -313,9 +282,7 @@ const boot = () => {
     const base = { mode, name: $('#f-name').value.trim(), email: $('#f-email').value.trim() };
     if (mode === 'translation') {
       return { ...base,
-        docKey: optKey(docEl, docEl.value), docType: docEl.value,
-        words: parseInt(wordsEl.value, 10) || null,
-        deadline: $('#f-deadline').value,
+        docKey: optKey(docEl, docEl.value),
         notes: $('#f-trnotes').value.trim(),
       };
     }
@@ -349,12 +316,6 @@ const boot = () => {
     } else {
       if (d.notes) rows.push([t('lDescribe'), d.notes]);
       rows.push([t('lDocType'), t(d.docKey)]);
-      if (d.words) {
-        rows.push([t('lWords'), t('cfWords', { n: new Intl.NumberFormat(locale()).format(d.words) })]);
-        const est = estimateFor(d.words, d.docType);
-        rows.push([t('cfEstimate'), `${est.price} · ${est.time}`]);
-      }
-      rows.push([t('lDeadline'), fmtDate(d.deadline)]);
     }
 
     const list = $('#confirm-list');
@@ -373,7 +334,6 @@ const boot = () => {
     form.reset();
     $$('.is-invalid', form).forEach(el => { el.classList.remove('is-invalid'); el.removeAttribute('aria-invalid'); });
     setMode(mode);
-    updateEstimate();
     confirmCard.hidden = true;
     form.hidden = false;
     updateModalHead();
@@ -392,10 +352,6 @@ const boot = () => {
     const payload = new FormData(form);             // only enabled fields are included
     payload.append('_subject', `${data.mode === 'tour' ? 'Tour request' : 'Translation quote'} — ${data.name}`);
     payload.append('siteLanguage', lang);
-    if (data.mode === 'translation' && data.words) {
-      const est = estimateFor(data.words, data.docType);
-      payload.append('estimate', `${est.price} (${est.time})`);
-    }
 
     submitBtn.disabled = true; submitBtn.classList.add('opacity-70', 'cursor-wait');
     updateSubmitLabel();
@@ -428,7 +384,6 @@ const boot = () => {
   /* ---------------- Init ---------------- */
   const safely = (fn) => { try { fn(); } catch (e) { /* keep the rest of the page working */ } };
   safely(() => setMode('translation'));
-  safely(updateEstimate);
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
