@@ -33,6 +33,7 @@ const boot = () => {
 
   /* Language links keep the reader in the same section */
   $$('.lang-btn').forEach(a => a.addEventListener('click', () => {
+  try { localStorage.setItem('site-lang', a.getAttribute('hreflang')); } catch (e) {}
     const base = a.dataset.base || (a.dataset.base = a.getAttribute('href'));
     a.href = base + location.hash;
   }));

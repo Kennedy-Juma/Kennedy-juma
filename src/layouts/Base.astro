@@ -11,7 +11,7 @@ import '../styles/global.css';
 import newsreader400 from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
 import jakarta400 from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
 import Seo from '../components/Seo.astro';
-import { useT, withBase } from '../i18n/utils.js';
+import { useT, withBase, PATHS } from '../i18n/utils.js';
 import { i18n } from '../i18n/ui.js';
 import { SITE } from '../config.js';
 import runtimeKeys from '../i18n/runtime-keys.json';
@@ -23,10 +23,18 @@ const strings = Object.fromEntries(runtimeKeys.map((k) => [k, i18n[lang][k] ?? i
 const siteData = JSON.stringify({ lang, config: SITE, strings }).replace(/</g, '\\u003c');
 ---
 <!DOCTYPE html>
-<html lang={lang}>
+<html lang={lang} translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- The site has its own French and English versions: stop browsers (Chrome / Google Translate) from translating it -->
+  <meta name="google" content="notranslate" />
+  {interactive && lang === 'en' && (
+    <script is:inline define:vars={{ frPath: PATHS.fr }}>
+      // Visitors who chose French stay in French until they tap EN
+      try { if (localStorage.getItem('site-lang') === 'fr') location.replace(frPath + location.hash); } catch (e) {}
+    </script>
+  )}
   <Seo lang={lang} title={title} description={description} path={path} noindex={noindex} />
   <link rel="preload" href={newsreader400} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={jakarta400} as="font" type="font/woff2" crossorigin />
